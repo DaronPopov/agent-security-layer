@@ -1,0 +1,41 @@
+name: Validation
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: shirudo-dev/shirudo
+          ref: 3dced1795c8772836f65e3efbcabd1f52f3de022
+          path: foreign-repos/shirudo
+          persist-credentials: false
+      - name: Validate Rust package
+        run: |
+          rustup show active-toolchain | grep '^1\.100\.0-'
+          rustc --version | grep '^rustc 1\.100\.0 '
+          cargo --version | grep '^cargo 1\.100\.0 '
+          cargo fmt --version | grep '^rustfmt 1\.11\.0-stable (0ef1bc3860 '
+          cargo clippy --version | grep '^clippy 0\.1\.100 '
+          cargo fmt --all -- --check
+          cargo check --locked --all-targets
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+          cargo test --locked --all-targets
+          cargo test --locked --doc
+          cargo build --locked --release
+          cargo test --locked --test source_loc repository_source_files_within_limit -- --nocapture
+          cargo tree --locked --target all
+      - name: Verify upstream preservation
+        working-directory: foreign-repos/shirudo
+        run: |
+          test "$(git rev-parse HEAD)" = 3dced1795c8772836f65e3efbcabd1f52f3de022
+          status=$(git status --porcelain=v1 --ignored)
+          test -z "$status"

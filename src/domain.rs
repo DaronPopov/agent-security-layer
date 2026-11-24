@@ -1,0 +1,30 @@
+/// A supplied SHA-256 content identity, distinct from a filesystem locator.
+///
+/// Construction records the supplied digest. It performs no hashing or checking.
+#[derive(Debug, PartialEq, Eq)]
+pub struct ArtifactId([u8; 32]);
+
+impl ArtifactId {
+    pub const fn from_sha256(digest: [u8; 32]) -> Self {
+        Self(digest)
+    }
+
+    pub const fn as_sha256(&self) -> &[u8; 32] {
+        &self.0
+    }
+}
+
+/// Capability knowledge scoped to a backend and its available evidence.
+#[derive(Debug, PartialEq, Eq)]
+pub enum Capability {
+    Supported,
+    Unsupported,
+    Unknown,
+}
+
+/// A verdict reported by a protocol peer, with no independent trust claim.
+#[derive(Debug, PartialEq, Eq)]
+pub enum ReportedVerdict {
+    Accepted,
+    Rejected,
+}

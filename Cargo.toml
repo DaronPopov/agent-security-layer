@@ -1,0 +1,9 @@
+[package]
+name = "agent-security-layer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.0"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"

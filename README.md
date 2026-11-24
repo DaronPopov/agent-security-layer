@@ -1,0 +1,23 @@
+# Agent Security Layer
+
+Agent Security Layer (ASL) is a Rust library foundation for a typed interface over Shirudo. ASL defines values for artifact identity, capability knowledge, and native execution outcomes. The Shirudo module records the upstream revision studied in PASS 01 and reports artifact inspection as unqualified.
+
+## Build and validate
+
+Use rustup with Cargo. The repository selects Rust **1.100.0**, edition **2024**, with rustfmt and Clippy. The library has zero third-party Rust dependencies and builds independently of Shirudo.
+
+```sh
+cargo test --locked --all-targets
+cargo test --locked --doc
+cargo build --locked --release
+```
+
+The library currently exposes data contracts. Process execution and Shirudo protocol decoding require a separate qualification pass.
+
+- [Architecture and public contracts](docs/pass-02/architecture.md)
+- [Engineering standards](AGENTS.md)
+- [Full validation commands](docs/pass-02/validation.md)
+- [PASS 01 upstream findings](docs/pass-01/final-recommendation.md)
+- [PASS 02 report](docs/pass-02/final-report.md)
+
+Shirudo is an independent project. Its source and license are maintained upstream. A local reference checkout may be kept at `foreign-repos/shirudo`. The studied revision is `3dced1795c8772836f65e3efbcabd1f52f3de022`. [Shirudo source and license](https://github.com/shirudo-dev/shirudo/tree/3dced1795c8772836f65e3efbcabd1f52f3de022)
