@@ -40,6 +40,8 @@ fn main() {
     let sources = [
         root.join("native/attachment.c"),
         root.join("native/artifact.c"),
+        root.join("native/condition.c"),
+        upstream.join("util/kernel_release.c"),
         upstream.join("util/upatch.c"),
         upstream.join("util/hex.c"),
         upstream.join("util/string.c"),

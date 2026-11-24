@@ -2,6 +2,9 @@
 
 #[forbid(unsafe_code)]
 mod artifact;
+#[cfg(feature = "native-shirudo")]
+#[forbid(unsafe_code)]
+pub mod condition;
 #[forbid(unsafe_code)]
 mod domain;
 #[forbid(unsafe_code)]

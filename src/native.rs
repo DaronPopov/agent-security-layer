@@ -1,9 +1,17 @@
 //! Private Shirudo ABI calls and status translation.
 
+use std::ffi::{CStr, c_char};
+
 use crate::domain::{ArtifactError, AttachmentError};
 
 #[allow(unsafe_code)]
 unsafe extern "C" {
+    fn asl_shirudo_kernel_prefix_v1(
+        prefix: *const c_char,
+        prefix_len: usize,
+        release: *const c_char,
+        release_len: usize,
+    ) -> i32;
     fn asl_shirudo_artifact_v1(bytes: *const u8, len: usize, out: *mut u32) -> i32;
     fn asl_shirudo_attachment_v1(
         bytes: *const u8,
@@ -61,6 +69,24 @@ pub(crate) fn inspect_container(bytes: &[u8]) -> Result<[u32; 7], ArtifactError>
         6 => Err(ArtifactError::UnsupportedDecoderAlignment),
         7 => Err(ArtifactError::MissingRequiredSection),
         _ => Err(ArtifactError::UnexpectedNativeStatus(status)),
+    }
+}
+
+#[allow(unsafe_code)]
+pub(crate) fn kernel_prefix(prefix: &CStr, release: Option<&CStr>) -> i32 {
+    let (release, length) = release.map_or((std::ptr::null(), 0), |value| {
+        (value.as_ptr(), value.to_bytes_with_nul().len())
+    });
+    // SAFETY: present CStr operands supply readable immutable byte spans
+    // including their terminators. Null plus zero denotes an absent release.
+    // The synchronous adapter retains neither pointer and writes no buffers.
+    unsafe {
+        asl_shirudo_kernel_prefix_v1(
+            prefix.as_ptr(),
+            prefix.to_bytes_with_nul().len(),
+            release,
+            length,
+        )
     }
 }
 

@@ -26,3 +26,7 @@ With `native-shirudo` enabled, pass an owned `ArtifactSnapshot` to
 `shirudo::inspect_artifact` for structural upatch observations. BPF load
 inspection composes the native container and attachment parsers.
 [Artifact API and architecture](docs/pass-05/composition.md)
+
+The same feature exposes `condition::evaluate_kernel_release_prefix` for
+offline byte-prefix matching against an explicitly supplied release.
+[Predicate API and architecture](docs/pass-06/evaluation-model.md)
