@@ -40,3 +40,18 @@ pub enum AttachmentError {
     UnexpectedStatus(i32),
     UnexpectedXdpClassMask(u32),
 }
+
+/// Errors from offline structural artifact inspection.
+#[cfg(feature = "native-shirudo")]
+#[derive(Debug, PartialEq, Eq)]
+pub enum ArtifactError {
+    UnknownFormat,
+    UnsupportedVersion,
+    MalformedContainer,
+    LimitExceeded,
+    UnsupportedDecoderAlignment,
+    MissingRequiredSection,
+    InvalidAttachment(AttachmentError),
+    UnexpectedNativeStatus(i32),
+    UnexpectedNativeResult,
+}

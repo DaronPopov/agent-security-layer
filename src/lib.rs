@@ -1,6 +1,8 @@
 //! Foundational values and execution contracts for Agent Security Layer.
 
 #[forbid(unsafe_code)]
+mod artifact;
+#[forbid(unsafe_code)]
 mod domain;
 #[forbid(unsafe_code)]
 mod execution;
@@ -9,6 +11,7 @@ mod native;
 #[forbid(unsafe_code)]
 pub mod shirudo;
 
+pub use artifact::ArtifactSnapshot;
 pub use domain::{ArtifactId, Capability, ReportedVerdict};
 pub use execution::{
     ExecutionLimits, ExecutionOutcome, ExecutionRequest, ProtocolError, ProtocolOutcome,

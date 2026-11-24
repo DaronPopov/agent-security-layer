@@ -21,3 +21,8 @@ The default build exposes data contracts. On Linux x86-64, opt in with `cargo te
 - [PASS 02 report](docs/pass-02/final-report.md)
 
 Shirudo is an independent project. Its source and license are maintained upstream. A local reference checkout may be kept at `foreign-repos/shirudo`. The studied revision is `3dced1795c8772836f65e3efbcabd1f52f3de022`. [Shirudo source and license](https://github.com/shirudo-dev/shirudo/tree/3dced1795c8772836f65e3efbcabd1f52f3de022)
+
+With `native-shirudo` enabled, pass an owned `ArtifactSnapshot` to
+`shirudo::inspect_artifact` for structural upatch observations. BPF load
+inspection composes the native container and attachment parsers.
+[Artifact API and architecture](docs/pass-05/composition.md)

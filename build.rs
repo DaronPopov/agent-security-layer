@@ -39,6 +39,7 @@ fn main() {
     verify_upstream(&upstream);
     let sources = [
         root.join("native/attachment.c"),
+        root.join("native/artifact.c"),
         upstream.join("util/upatch.c"),
         upstream.join("util/hex.c"),
         upstream.join("util/string.c"),

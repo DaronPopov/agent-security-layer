@@ -1,9 +1,10 @@
 //! Private Shirudo ABI calls and status translation.
 
-use crate::domain::AttachmentError;
+use crate::domain::{ArtifactError, AttachmentError};
 
 #[allow(unsafe_code)]
 unsafe extern "C" {
+    fn asl_shirudo_artifact_v1(bytes: *const u8, len: usize, out: *mut u32) -> i32;
     fn asl_shirudo_attachment_v1(
         bytes: *const u8,
         len: usize,
@@ -41,6 +42,25 @@ fn decode(status: i32, xdp_classes: u32) -> Result<u32, AttachmentError> {
         3 => Err(AttachmentError::LimitExceeded),
         4 => Err(AttachmentError::ResourceExhausted),
         _ => Err(AttachmentError::UnexpectedStatus(status)),
+    }
+}
+
+#[allow(unsafe_code)]
+pub(crate) fn inspect_container(bytes: &[u8]) -> Result<[u32; 7], ArtifactError> {
+    let mut out = [0; 7];
+    // SAFETY: the input slice is readable through this synchronous call.
+    // The independent aligned stack array provides seven writable u32 words.
+    // C retains neither buffer. It closes the stack view before returning.
+    let status = unsafe { asl_shirudo_artifact_v1(bytes.as_ptr(), bytes.len(), out.as_mut_ptr()) };
+    match status {
+        0 => Ok(out),
+        1 => Err(ArtifactError::MalformedContainer),
+        2 => Err(ArtifactError::UnsupportedVersion),
+        3 => Err(ArtifactError::LimitExceeded),
+        4 => Err(ArtifactError::UnknownFormat),
+        6 => Err(ArtifactError::UnsupportedDecoderAlignment),
+        7 => Err(ArtifactError::MissingRequiredSection),
+        _ => Err(ArtifactError::UnexpectedNativeStatus(status)),
     }
 }
 

@@ -7,7 +7,7 @@ use crate::domain::Capability;
 /// Source revision studied in PASS 01. Binary compatibility requires separate evidence.
 pub const SHIRUDO_REFERENCE_REVISION: &str = "3dced1795c8772836f65e3efbcabd1f52f3de022";
 
-/// Production artifact inspection remains unqualified by ASL.
+/// Production CLI artifact inspection remains unqualified by ASL.
 pub const fn artifact_inspection() -> Capability {
     Capability::Unknown
 }
@@ -47,4 +47,111 @@ pub fn inspect_attachment_metadata(
 ) -> Result<AttachmentSummary, AttachmentError> {
     crate::native::inspect(bytes, counts.maps, counts.programs)
         .map(|xdp_class_mask| AttachmentSummary { xdp_class_mask })
+}
+
+#[cfg(feature = "native-shirudo")]
+pub use crate::domain::ArtifactError;
+
+#[cfg(feature = "native-shirudo")]
+#[derive(Debug, PartialEq, Eq)]
+pub enum ArtifactBackend {
+    Bpf,
+    Java,
+}
+
+#[cfg(feature = "native-shirudo")]
+#[derive(Debug, PartialEq, Eq)]
+pub enum ArtifactDirective {
+    Load,
+    Unload,
+}
+
+/// Structural observations of a Shirudo upatch. The counts are declarations.
+#[cfg(feature = "native-shirudo")]
+#[derive(Debug, PartialEq, Eq)]
+pub struct ArtifactObservation {
+    pub version: u32,
+    pub backend: ArtifactBackend,
+    pub directive: ArtifactDirective,
+    pub declared_counts: AttachmentCounts,
+    pub attachment: Option<AttachmentSummary>,
+}
+
+/// Inspect owned bytes offline. Success establishes structural observations only.
+///
+/// Use independent process isolation for adversarial inputs when native faults
+/// must be contained. This operation performs no filesystem or trust lookup.
+#[cfg(feature = "native-shirudo")]
+pub fn inspect_artifact(
+    snapshot: &crate::ArtifactSnapshot,
+) -> Result<ArtifactObservation, ArtifactError> {
+    let bytes = snapshot.as_bytes();
+    compose_artifact(bytes, crate::native::inspect_container(bytes)?)
+}
+
+#[cfg(feature = "native-shirudo")]
+fn compose_artifact(
+    bytes: &[u8],
+    [version, backend, unload, maps, programs, offset, length]: [u32; 7],
+) -> Result<ArtifactObservation, ArtifactError> {
+    if version != 1 || maps > 64 || programs > 256 {
+        return Err(ArtifactError::UnexpectedNativeResult);
+    }
+    let backend = match backend {
+        1 => ArtifactBackend::Bpf,
+        2 => ArtifactBackend::Java,
+        _ => return Err(ArtifactError::UnexpectedNativeResult),
+    };
+    let directive = match unload {
+        0 => ArtifactDirective::Load,
+        1 => ArtifactDirective::Unload,
+        _ => return Err(ArtifactError::UnexpectedNativeResult),
+    };
+    let declared_counts = AttachmentCounts { maps, programs };
+    let attachment = match (&backend, &directive, offset, length) {
+        (ArtifactBackend::Bpf, ArtifactDirective::Load, offset, length)
+            if offset > 0 && length > 0 =>
+        {
+            let end = offset
+                .checked_add(length)
+                .ok_or(ArtifactError::UnexpectedNativeResult)?;
+            let bytes = bytes
+                .get(offset as usize..end as usize)
+                .ok_or(ArtifactError::UnexpectedNativeResult)?;
+            Some(
+                inspect_attachment_metadata(bytes, declared_counts)
+                    .map_err(ArtifactError::InvalidAttachment)?,
+            )
+        }
+        (ArtifactBackend::Java, _, 0, 0) | (_, ArtifactDirective::Unload, 0, 0) => None,
+        _ => return Err(ArtifactError::UnexpectedNativeResult),
+    };
+    Ok(ArtifactObservation {
+        version,
+        backend,
+        directive,
+        declared_counts,
+        attachment,
+    })
+}
+
+#[cfg(all(test, feature = "native-shirudo"))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rejects_inconsistent_native_ranges_and_discriminants() {
+        for reply in [
+            [1, 1, 0, 0, 1, u32::MAX, 1],
+            [1, 1, 0, 0, 1, 3, 2],
+            [1, 1, 0, 0, 1, 0, 0],
+            [1, 2, 0, 0, 0, 1, 1],
+            [1, 3, 0, 0, 0, 0, 0],
+        ] {
+            assert_eq!(
+                compose_artifact(&[0; 4], reply),
+                Err(ArtifactError::UnexpectedNativeResult)
+            );
+        }
+    }
 }
