@@ -1,7 +1,12 @@
 //! Foundational values and execution contracts for Agent Security Layer.
 
+#[forbid(unsafe_code)]
 mod domain;
+#[forbid(unsafe_code)]
 mod execution;
+#[cfg(feature = "native-shirudo")]
+mod native;
+#[forbid(unsafe_code)]
 pub mod shirudo;
 
 pub use domain::{ArtifactId, Capability, ReportedVerdict};

@@ -5,5 +5,8 @@ edition = "2024"
 rust-version = "1.100.0"
 publish = false
 
+[features]
+native-shirudo = []
+
 [lints.rust]
-unsafe_code = "forbid"
+unsafe_code = "deny"

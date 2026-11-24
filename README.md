@@ -12,7 +12,7 @@ cargo test --locked --doc
 cargo build --locked --release
 ```
 
-The library currently exposes data contracts. Process execution and Shirudo protocol decoding require a separate qualification pass.
+The default build exposes data contracts. On Linux x86-64, opt in with `cargo test --locked --features native-shirudo` to build and test the attach-metadata reader. The feature needs a pristine pinned Shirudo checkout, GCC-compatible `cc`, GNU `ar`, Git and the Linux/glibc development headers. The reader reports parsed structure and declared XDP classes. Signature verification and target execution remain separate. [Native architecture](docs/pass-04/architecture.md)
 
 - [Architecture and public contracts](docs/pass-02/architecture.md)
 - [Engineering standards](AGENTS.md)

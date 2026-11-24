@@ -115,3 +115,23 @@ fn rejects_201_lines_even_without_final_newline() {
     bytes.push(b'x');
     assert!(exceeds_limit(physical_lines(&bytes)));
 }
+
+#[test]
+fn unsafe_lint_overrides_are_local_to_the_abi() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for entry in fs::read_dir(root.join("src")).expect("read Rust modules") {
+        let entry = entry.expect("Rust module entry");
+        let path = entry.path();
+        if !source_extension(&path) {
+            continue;
+        }
+        let code = fs::read_to_string(&path).expect("read Rust source");
+        let overrides = code.matches("#[allow(unsafe_code)]").count();
+        let expected = if entry.file_name() == "native.rs" {
+            2
+        } else {
+            0
+        };
+        assert_eq!(overrides, expected, "{}", path.display());
+    }
+}

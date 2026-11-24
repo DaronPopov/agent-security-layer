@@ -28,3 +28,15 @@ pub enum ReportedVerdict {
     Accepted,
     Rejected,
 }
+
+/// Errors from inspection of an attachment metadata block.
+#[cfg(feature = "native-shirudo")]
+#[derive(Debug, PartialEq, Eq)]
+pub enum AttachmentError {
+    InvalidMetadata,
+    UnsupportedVersion,
+    LimitExceeded,
+    ResourceExhausted,
+    UnexpectedStatus(i32),
+    UnexpectedXdpClassMask(u32),
+}

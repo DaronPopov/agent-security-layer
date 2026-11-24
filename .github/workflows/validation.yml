@@ -33,6 +33,12 @@ jobs:
           cargo build --locked --release
           cargo test --locked --test source_loc repository_source_files_within_limit -- --nocapture
           cargo tree --locked --target all
+      - name: Validate native Shirudo feature
+        run: |
+          cargo check --locked --all-targets --features native-shirudo
+          cargo test --locked --all-targets --features native-shirudo
+          cargo test --locked --doc --features native-shirudo
+          cargo build --locked --release --features native-shirudo
       - name: Verify upstream preservation
         working-directory: foreign-repos/shirudo
         run: |
