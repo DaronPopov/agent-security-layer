@@ -23,3 +23,17 @@ pub use execution::{
     ExecutionLimits, ExecutionOutcome, ExecutionRequest, ProtocolError, ProtocolOutcome,
     TransportFailure,
 };
+
+#[forbid(unsafe_code)]
+pub mod resource;
+
+#[cfg(feature = "native-shirudo")]
+#[forbid(unsafe_code)]
+pub mod admission;
+
+#[cfg(feature = "native-shirudo")]
+mod native_resource;
+
+#[cfg(feature = "native-shirudo")]
+#[forbid(unsafe_code)]
+mod capture;

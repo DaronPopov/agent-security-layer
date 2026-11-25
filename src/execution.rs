@@ -5,7 +5,7 @@ use std::path::Path;
 use std::process::Output;
 use std::time::Duration;
 
-/// Requested bounds for a future executor. Each output limit is per stream.
+/// Requested execution bounds. Each output limit is per stream.
 #[derive(Debug)]
 pub struct ExecutionLimits {
     timeout: Duration,
@@ -38,7 +38,7 @@ impl ExecutionLimits {
 /// Inert input to the native boundary. The trusted caller chooses the executable.
 ///
 /// The constructor checks path syntax. Provenance, authorization, environment,
-/// deadline enforcement and child lifecycle belong to a future executor.
+/// deadline enforcement and child lifecycle belong to the executor.
 #[derive(Debug)]
 pub struct ExecutionRequest<'a> {
     executable: &'a Path,

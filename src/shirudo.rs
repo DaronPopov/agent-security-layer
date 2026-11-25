@@ -155,3 +155,28 @@ mod tests {
         }
     }
 }
+
+/// Observed evidence from a trusted Shirudo CLI transcript with C diagnostics.
+/// Other exit statuses and diagnostics require command-specific interpretation.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum StartupObservation {
+    MemoryLockFailed,
+    HardeningFailed,
+    Unconfirmed,
+}
+
+pub fn observe_cli_startup(output: &std::process::Output) -> StartupObservation {
+    if output.status.code() != Some(1) {
+        return StartupObservation::Unconfirmed;
+    }
+    if output
+        .stderr
+        .starts_with(b"hardening: cannot lock process memory: ")
+    {
+        StartupObservation::MemoryLockFailed
+    } else if output.stderr.starts_with(b"hardening: cannot ") {
+        StartupObservation::HardeningFailed
+    } else {
+        StartupObservation::Unconfirmed
+    }
+}

@@ -119,19 +119,16 @@ fn rejects_201_lines_even_without_final_newline() {
 #[test]
 fn unsafe_lint_overrides_are_local_to_the_abi() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    for entry in fs::read_dir(root.join("src")).expect("read Rust modules") {
-        let entry = entry.expect("Rust module entry");
-        let path = entry.path();
-        if !source_extension(&path) {
-            continue;
-        }
-        let code = fs::read_to_string(&path).expect("read Rust source");
+    let mut files = Vec::new();
+    source_files(root, &root.join("src"), &mut files).expect("read Rust modules");
+    for (_, path) in files {
+        let code = fs::read_to_string(root.join(&path)).expect("read Rust source");
         let overrides = code.matches("#[allow(unsafe_code)]").count();
-        let expected = if entry.file_name() == "native.rs" {
-            5
-        } else {
-            0
+        let expected = match path.as_str() {
+            "src/native_resource.rs" => 2,
+            "src/native.rs" => 5,
+            _ => 0,
         };
-        assert_eq!(overrides, expected, "{}", path.display());
+        assert_eq!(overrides, expected, "{path}");
     }
 }

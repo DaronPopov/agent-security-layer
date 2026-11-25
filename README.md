@@ -37,3 +37,10 @@ distinguishes proven exclusion from absence of an exclusion. Production CLI
 artifact inspection remains unqualified on the current runner, while the
 opt-in native artifact API has its own fixture qualification.
 [Selector API and architecture](docs/pass-07/architecture.md)
+
+The default build also exposes immutable locked-memory policy and pure resource
+evaluation. The native feature adds observation and admission through the
+`asl-memlock-exec` helper, which can apply and verify an operator-authorized
+soft-limit increase in a child. PASS 08 reproduced Shirudo's startup failure
+under the runner's 8 MiB hard limit. Operator configuration supplies the budget.
+[Resource admission and qualification](docs/pass-08/final-report.md)

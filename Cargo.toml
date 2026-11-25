@@ -10,3 +10,8 @@ native-shirudo = []
 
 [lints.rust]
 unsafe_code = "deny"
+
+[[bin]]
+name = "asl-memlock-exec"
+path = "src/bin/memlock_exec.rs"
+required-features = ["native-shirudo"]
