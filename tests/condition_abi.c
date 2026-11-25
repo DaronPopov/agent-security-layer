@@ -1,7 +1,7 @@
 #include <assert.h>
 #include <string.h>
 
-#include "native/condition.h"
+#include "native/shirudo/condition.h"
 #include "util/kernel_release.h"
 
 int main(void)

@@ -4,7 +4,7 @@ use std::os::unix::net::UnixStream;
 use std::process::{Child, Command, Output, Stdio};
 use std::time::{Duration, Instant};
 
-use crate::{ExecutionLimits, TransportFailure};
+use super::{ExecutionLimits, TransportFailure};
 
 struct Capture {
     reader: UnixStream,

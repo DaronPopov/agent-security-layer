@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "native/selector.h"
+#include "native/shirudo/selector.h"
 #include "util/bpm_tree.h"
 #include "util/bpm_tree_overlap.h"
 

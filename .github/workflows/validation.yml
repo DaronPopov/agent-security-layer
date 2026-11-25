@@ -39,6 +39,12 @@ jobs:
           cargo test --locked --all-targets --features native-shirudo
           cargo test --locked --doc --features native-shirudo
           cargo build --locked --release --features native-shirudo
+      - name: Validate Bash control
+        run: |
+          git ls-files -z '*.sh' | while IFS= read -r -d '' file; do
+            bash -n "$file" || exit
+          done
+          bash tests/shell_control.sh
       - name: Verify upstream preservation
         working-directory: foreign-repos/shirudo
         run: |

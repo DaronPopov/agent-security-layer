@@ -14,7 +14,7 @@ unsafe extern "C" {
 }
 
 #[allow(unsafe_code)]
-pub(super) fn memlock(configuration: Option<[u64; 3]>) -> Result<[u64; 2], (i32, u64)> {
+pub(crate) fn memlock(configuration: Option<[u64; 3]>) -> Result<[u64; 2], (i32, u64)> {
     let [soft, hard, requested] = configuration.unwrap_or_default();
     let mut out = [0; 3];
     // SAFETY: out provides three distinct, aligned, initialized writable
@@ -36,14 +36,14 @@ pub(super) fn memlock(configuration: Option<[u64; 3]>) -> Result<[u64; 2], (i32,
     }
 }
 
-pub(super) const fn decode(value: u64) -> ResourceLimit {
+pub(crate) const fn decode(value: u64) -> ResourceLimit {
     match value {
         u64::MAX => ResourceLimit::Unlimited,
         value => ResourceLimit::Finite(value),
     }
 }
 
-pub(super) fn observation(
+pub(crate) fn observation(
     [soft, hard]: [u64; 2],
 ) -> Result<ResourceObservation, crate::resource::ResourceError> {
     ResourceObservation::new(decode(soft), decode(hard))

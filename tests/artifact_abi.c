@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "native/artifact.h"
-#include "native/attachment.h"
+#include "native/shirudo/artifact.h"
+#include "native/shirudo/attachment.h"
 #include "util/upatch.h"
 
 static bool fail_allocation;

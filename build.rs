@@ -38,11 +38,11 @@ fn main() {
     }
     verify_upstream(&upstream);
     let sources = [
-        root.join("native/attachment.c"),
-        root.join("native/artifact.c"),
-        root.join("native/condition.c"),
-        root.join("native/selector.c"),
-        root.join("native/resource.c"),
+        root.join("native/shirudo/attachment.c"),
+        root.join("native/shirudo/artifact.c"),
+        root.join("native/shirudo/condition.c"),
+        root.join("native/shirudo/selector.c"),
+        root.join("native/system/resource.c"),
         upstream.join("util/bpm_tree_overlap.c"),
         upstream.join("util/kernel_release.c"),
         upstream.join("util/upatch.c"),

@@ -125,8 +125,8 @@ fn unsafe_lint_overrides_are_local_to_the_abi() {
         let code = fs::read_to_string(root.join(&path)).expect("read Rust source");
         let overrides = code.matches("#[allow(unsafe_code)]").count();
         let expected = match path.as_str() {
-            "src/native_resource.rs" => 2,
-            "src/native.rs" => 5,
+            "src/native/resource.rs" => 2,
+            "src/native/mod.rs" => 5,
             _ => 0,
         };
         assert_eq!(overrides, expected, "{path}");

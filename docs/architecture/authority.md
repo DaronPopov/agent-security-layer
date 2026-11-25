@@ -1,0 +1,14 @@
+# Authority law
+
+**A declared requirement is not authorization to satisfy it.**
+
+1. The operator authorizes the budget and any soft-limit increase within the OS-granted envelope. Neither a declarative budget nor agent input can grant authority or increase the hard ceiling.
+2. ASL observes the applicable limits, compares the requirement with that observation, and admits only when the allowance already suffices or the operator authorized an eligible adjustment. Missing or inconsistent observations and insufficient authority fail closed.
+3. The disposable helper checks inherited values, applies only the authorized soft-limit change, preserves the hard limit it received and verifies the final pair before target exec.
+4. Shirudo performs its startup hardening and any authorized operation. The kernel enforces resource limits and native controls.
+
+Requested values, observations, admitted plans, verified configuration, and completed transcripts are separate states. An admitted plan establishes neither target exec nor successful native hardening. A completed process has an exit status, and any command-specific startup or dispatch evidence must be interpreted independently. Resource admission supplies no deployment authorization.
+
+Structural artifact observations establish parsed declarations. Selector `NotProvenDisjoint` establishes absence of a proven exclusion. Neither result licenses an operation. Memlock is the only implemented resource admission mechanism. The empirical evidence qualifies observation and child configuration under an inherited hard limit. Production startup and memory requirements remain open.
+
+The private native boundary keeps the same seven item-local unsafe overrides and five ABI functions. No resource API exposes native pointers. [Shirudo ABI safety](../pass-07/abi-safety.md) · [Memlock ABI decision](../pass-08/native-resource-abi.md)

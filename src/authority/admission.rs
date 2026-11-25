@@ -4,10 +4,11 @@ use std::io;
 use std::path::Path;
 use std::process::{Command, Output};
 
-use crate::resource::{
+use super::resource::{
     Admission, ResourceError, ResourceLimit, ResourceObservation, ResourcePolicy,
 };
-use crate::{ExecutionRequest, TransportFailure, capture, native_resource};
+use crate::execution::{ExecutionRequest, TransportFailure, capture};
+use crate::native::resource as native_resource;
 
 pub fn observe() -> Result<ResourceObservation, ResourceError> {
     let values = native_resource::memlock(None)

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export LC_ALL=C
-root=$(realpath -- "$(dirname -- "$0")/../..")
-runner=$root/scripts/qualification/run.sh
+root=$(realpath -- "$(dirname -- "$0")/..")
+runner=$root/qualification/run.sh
 driver=$root/target/release/examples/qualify_memlock
 helper=$root/target/release/asl-memlock-exec
 temp=$(mktemp -d)
@@ -35,10 +35,10 @@ expect 23 MissingExecutable "$runner" "$temp/missing" /does/not/exist "$hash" /u
 
 # Sourced policy and authorization checks use synthetic observations.
 (
-    # shellcheck source=scripts/qualification/policy.sh
-    source "$root/scripts/qualification/policy.sh"
-    # shellcheck source=scripts/qualification/resources.sh
-    source "$root/scripts/qualification/resources.sh"
+    # shellcheck source=qualification/policy.sh
+    source "$root/qualification/policy.sh"
+    # shellcheck source=qualification/resources.sh
+    source "$root/qualification/resources.sh"
     load_policy
     validate_policy
     [[ $hard_kib == 262144 && $soft_kib == 8192 ]]

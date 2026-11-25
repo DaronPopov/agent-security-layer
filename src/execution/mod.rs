@@ -1,3 +1,6 @@
+#[cfg(feature = "native-shirudo")]
+pub(crate) mod capture;
+
 use std::ffi::OsString;
 use std::io;
 use std::num::NonZeroUsize;

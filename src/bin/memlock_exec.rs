@@ -8,7 +8,7 @@ use std::process::{Command, Stdio};
 
 use agent_security_layer::resource;
 
-#[path = "../native_resource.rs"]
+#[path = "../native/resource.rs"]
 mod native_resource;
 
 fn execute(control: &mut UnixStream) -> io::Result<()> {

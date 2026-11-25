@@ -1,3 +1,7 @@
+mod artifact;
+
+pub use artifact::ArtifactSnapshot;
+
 /// A supplied SHA-256 content identity, distinct from a filesystem locator.
 ///
 /// Construction records the supplied digest. It performs no hashing or checking.

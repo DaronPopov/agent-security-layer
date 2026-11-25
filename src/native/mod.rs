@@ -1,5 +1,7 @@
 //! Private Shirudo ABI calls and status translation.
 
+pub(crate) mod resource;
+
 use std::ffi::{CStr, c_char};
 
 use crate::domain::{ArtifactError, AttachmentError};
