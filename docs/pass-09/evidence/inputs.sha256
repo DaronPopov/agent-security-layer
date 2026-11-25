@@ -1,0 +1,6 @@
+9693fca205b06b76f309cc544fca515e3a541f6f00e6cda2bb2d0bf7e6e06f19  $BUILD/src/shirudo
+622c5c7b006f671bdb8af20fdbec6111be729d564308bebdeee11435fe3df3fb  $BUILD/src/tools/shirudo-build/shirudo-build
+3875811e75cae4114fab71d50959bb6ca3ebd5671fbcc49dfa90a5ec52a13640  $REPO/target/release/examples/qualify_memlock
+6c96ae0206332360b586711e471ff46e6d5c1f2c0f418f7f4ba84b65f7e1f687  $REPO/target/release/asl-memlock-exec
+8a32dd593810a6bf859890d2a3a6c0066c5a9d301faa754eba53424bb4eee532  $RESULTS/.work.Zov4Iso2/known.upatch
+43316063f184435008347e7dd31bc277647edcac83a8715de6755b1ece44fe65  $RESULTS/.work.Zov4Iso2/bad.upatch

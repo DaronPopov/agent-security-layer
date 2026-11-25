@@ -15,3 +15,7 @@ unsafe_code = "deny"
 name = "asl-memlock-exec"
 path = "src/bin/memlock_exec.rs"
 required-features = ["native-shirudo"]
+
+[[example]]
+name = "qualify_memlock"
+required-features = ["native-shirudo"]

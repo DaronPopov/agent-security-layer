@@ -1,0 +1,11 @@
+budget_kib	reason
+16384	HardLimitInsufficient
+24576	HardLimitInsufficient
+28672	HardLimitInsufficient
+29696	HardLimitInsufficient
+30720	HardLimitInsufficient
+32768	HardLimitInsufficient
+49152	HardLimitInsufficient
+65536	HardLimitInsufficient
+131072	HardLimitInsufficient
+262144	HardLimitInsufficient

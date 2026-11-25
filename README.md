@@ -44,3 +44,26 @@ evaluation. The native feature adds observation and admission through the
 soft-limit increase in a child. PASS 08 reproduced Shirudo's startup failure
 under the runner's 8 MiB hard limit. Operator configuration supplies the budget.
 [Resource admission and qualification](docs/pass-08/final-report.md)
+
+## Qualify a runner's memory-lock allowance
+
+Build the operator driver and helper, then pass trusted absolute paths and
+independently verified digests for the pinned production executables. Use the
+directory containing their staged runtime libraries as the final argument.
+
+```sh
+cargo build --locked --release --features native-shirudo --bin asl-memlock-exec --example qualify_memlock
+scripts/qualification/run.sh /absolute/new-results-dir \
+  /absolute/shirudo OPERATOR_SHA256 \
+  /absolute/shirudo-build BUILDER_SHA256 /absolute/staged-library-dir
+```
+
+The inherited backend uses the running account's actual ceiling and runs only
+feasible budgets. Exit 26 preserves the partial matrix. An authorized operator
+must provision a higher finite ceiling outside ASL. For the default 256 MiB
+sweep, an approved one-shot system service can start the runner under a
+non-root account with `LimitMEMLOCK=8M:256M`, `NoNewPrivileges=yes`, and empty
+capability sets. Verify the resulting limits inside that context before
+running the matrix. [Policy and prerequisites](docs/pass-09/runner-design.md)
+· [Provisioning authority](docs/pass-09/provisioning-authority.md)
+· [PASS 09 results](docs/pass-09/final-report.md)
