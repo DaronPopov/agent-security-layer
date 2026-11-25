@@ -1,0 +1,7 @@
+# Selector ABI safety
+
+PASS 07 adds one declaration to the private extern block and one item-local unsafe override in `src/native.rs`. The source inventory requires five overrides. Cargo denies unsafe elsewhere and ordinary modules forbid it.
+
+`asl_shirudo_compare_selectors_v1` borrows two readable byte spans for one synchronous call. Rust supplies pointers and exact lengths from private immutable vectors. The operands have byte alignment and may alias. The adapter never writes them. C validates bounds, counts, text and unique keys while materializing native layouts, and uses no input casts to structs. Every allocated native table is released on success and failure, including when the second operand fails. No pointer or native object escapes. No callbacks, global state, custom initialization or unwinding cross the boundary.
+
+The private encoding has five ordered groups: architecture, build ID, release prefix, kconfig, labels. Each begins with a one-byte count. Lists contain byte-length-prefixed text; map entries contain encoded key followed by a value list. Length excludes NUL; C adds the terminator. The order is fixed, so unsupported categories or extra fields cannot be supplied as open discriminants. Zero group count means unconstrained. Zero alternatives inside an admitted map entry is malformed. A non-null input must describe readable storage for its admitted length. Null and truncated input are rejected. Status 0 means not proven disjoint, 1 means proven disjoint, -1 malformed, -2 limit, -3 allocation failure. Rust rejects other statuses.

@@ -41,6 +41,8 @@ fn main() {
         root.join("native/attachment.c"),
         root.join("native/artifact.c"),
         root.join("native/condition.c"),
+        root.join("native/selector.c"),
+        upstream.join("util/bpm_tree_overlap.c"),
         upstream.join("util/kernel_release.c"),
         upstream.join("util/upatch.c"),
         upstream.join("util/hex.c"),

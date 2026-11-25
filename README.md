@@ -30,3 +30,10 @@ inspection composes the native container and attachment parsers.
 The same feature exposes `condition::evaluate_kernel_release_prefix` for
 offline byte-prefix matching against an explicitly supplied release.
 [Predicate API and architecture](docs/pass-06/evaluation-model.md)
+
+For offline deployment reasoning, build a validated `selector::Selector`
+from explicit requirements and compare it with another selector. The result
+distinguishes proven exclusion from absence of an exclusion. Production CLI
+artifact inspection remains unqualified on the current runner, while the
+opt-in native artifact API has its own fixture qualification.
+[Selector API and architecture](docs/pass-07/architecture.md)

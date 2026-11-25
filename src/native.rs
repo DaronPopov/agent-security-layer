@@ -6,6 +6,12 @@ use crate::domain::{ArtifactError, AttachmentError};
 
 #[allow(unsafe_code)]
 unsafe extern "C" {
+    fn asl_shirudo_compare_selectors_v1(
+        a: *const u8,
+        a_len: usize,
+        b: *const u8,
+        b_len: usize,
+    ) -> i32;
     fn asl_shirudo_kernel_prefix_v1(
         prefix: *const c_char,
         prefix_len: usize,
@@ -88,6 +94,13 @@ pub(crate) fn kernel_prefix(prefix: &CStr, release: Option<&CStr>) -> i32 {
             length,
         )
     }
+}
+
+#[allow(unsafe_code)]
+pub(crate) fn compare_selectors(a: &[u8], b: &[u8]) -> i32 {
+    // SAFETY: both slices remain readable for their exact lengths. C only
+    // reads them synchronously and frees all native layouts before return.
+    unsafe { asl_shirudo_compare_selectors_v1(a.as_ptr(), a.len(), b.as_ptr(), b.len()) }
 }
 
 #[cfg(test)]

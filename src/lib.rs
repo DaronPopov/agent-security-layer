@@ -11,6 +11,9 @@ mod domain;
 mod execution;
 #[cfg(feature = "native-shirudo")]
 mod native;
+#[cfg(feature = "native-shirudo")]
+#[forbid(unsafe_code)]
+pub mod selector;
 #[forbid(unsafe_code)]
 pub mod shirudo;
 
