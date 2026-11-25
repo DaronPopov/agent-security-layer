@@ -11,7 +11,7 @@ Each request is one UTF-8 JSON object followed by LF. CRLF is accepted. Schema i
 | reset | `schema`, `id`, `op="reset"`. Verifies the clean boundary and reports state and counters. |
 | shutdown | `schema`, `id`, `op="shutdown"`. Acknowledges closure and stops reading. |
 
-For `authority observe`, `condition evaluate` and `selector compare`, `args` is the existing argv operand array of strings, without the command tokens. Examples are `[]`, `["6.8","6.8.12"]` and `["--arch","x86_64","--","--arch","aarch64"]`. NUL in an argv string is rejected. Quotes, newline and empty operands are preserved as data. The existing Rust adapter still validates arity and content. For `artifact inspect`, supply `{"base64":"..."}` using standard padded base64 without whitespace. The request never names a path. Decoding passes bytes to the adapter's stdin. The 64 KiB frame cap allows fewer than 49,152 decoded artifact bytes after envelope overhead. The one-shot 1 MiB artifact input allowance remains available separately.
+For `authority observe`, `condition evaluate`, `selector compare` and `digest normalize`, `args` is the existing argv operand array of strings, without the command tokens. Examples are `[]`, `["6.8","6.8.12"]` and `["--arch","x86_64","--","--arch","aarch64"]`. Digest normalization takes an array with one 71-byte OCI SHA-256 reference. NUL in an argv string is rejected. Quotes, newline and empty operands are preserved as data. The existing Rust adapter still validates arity and content. For `artifact inspect`, supply `{"base64":"..."}` using standard padded base64 without whitespace. The request never names a path. Decoding passes bytes to the adapter's stdin. The 64 KiB frame cap allows fewer than 49,152 decoded artifact bytes after envelope overhead. The one-shot 1 MiB artifact input allowance remains available separately.
 
 For example, on the 8 MiB runner:
 
@@ -20,7 +20,7 @@ For example, on the 8 MiB runner:
 {"schema":1,"id":"r1","ok":true,"result":{"schema":1,"command":"authority observe","resource":"memlock","soft_bytes":8388608,"hard_bytes":8388608}}
 ```
 
-Failures use `{"schema":1,"id":"r1","ok":false,"error":{"code":"unavailable"}}`. The ID is null only when unavailable, including fatal framing errors before a request can be decoded. Recoverable errors include `malformed_json`, `invalid_request`, `unknown_operation`, `unknown_tool`, `invalid_arguments`, `invalid_data`, `unavailable`, `tool_timeout`, `invalid_tool_output`, `io_failure` and `backend_failure`. Successful evaluation can report a negative or missing result. No result grants authority.
+Failures use `{"schema":1,"id":"r1","ok":false,"error":{"code":"unavailable"}}`. The ID is null only when unavailable, including fatal framing errors before a request can be decoded. Recoverable errors include `malformed_json`, `invalid_request`, `unknown_operation`, `unknown_tool`, `invalid_arguments`, `invalid_data`, `unavailable`, `tool_timeout`, `invalid_tool_output`, `io_failure`, `resource_exhausted` and `backend_failure`. Successful evaluation can report a negative or missing result. No result grants authority.
 
 ## Framing and deadlines
 

@@ -127,7 +127,7 @@ fn unsafe_lint_overrides_are_local_to_the_abi() {
         let overrides = code.matches("#[allow(unsafe_code)]").count();
         let expected = match path.as_str() {
             "src/native/resource.rs" => 2,
-            "src/native/mod.rs" => 5,
+            "src/native/mod.rs" => 6,
             _ => 0,
         };
         assert_eq!(overrides, expected, "{path}");

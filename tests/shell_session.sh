@@ -39,28 +39,30 @@ invoke() {
     invoke artifact 'artifact inspect' "{\"base64\":\"$encoded\"}"
     invoke condition 'condition evaluate' "$condition"
     invoke selector 'selector compare' "$selector"
+    invoke digest 'digest normalize' "[\"sha256:$(printf '%064d' 0)\"]"
     request reset
     request shutdown
     request capabilities
 } | session 0
-check 'length == 6 and map(.id)==["authority","artifact","condition","selector","r","r"] and
-    .[4].result.requests_used==5 and .[5].result.state=="closed"'
+check 'length == 7 and map(.id)==["authority","artifact","condition","selector","digest","r","r"] and
+    .[5].result.requests_used==6 and .[6].result.state=="closed"'
 if [[ $mode == native-shirudo ]]; then
     expected=$("$asl" authority observe)
     jq -es --argjson expected "$expected" '.[0].result==$expected' "$temp/out" >/dev/null
     nested=$(invoke n 'authority observe' '[]' | /bin/bash -c 'exec "$1" session' _ "$asl")
     jq -e --argjson expected "$expected" '.result==$expected' <<< "$nested" >/dev/null
     [[ $parent_limits == "$(ulimit -Sl):$(ulimit -Hl)" ]]
-    for item in artifact condition selector; do
+    for item in artifact condition selector digest; do
         case $item in
             artifact) expected=$("$asl" artifact inspect < "$artifact") ;;
             condition) expected=$("$asl" condition evaluate $'injection \n;$(false)' $'injection \n;$(false)') ;;
             selector) expected=$("$asl" selector compare --arch x86_64 -- --arch aarch64) ;;
+            digest) expected=$( /bin/bash -c 'exec "$@"' _ "$asl" digest normalize "sha256:$(printf '%064d' 0)") ;;
         esac
         jq -es --arg id "$item" --argjson expected "$expected"             'any(.[]; .id==$id and .result==$expected)' "$temp/out" >/dev/null
     done
 else
-    check '.[0:4] | all(.[]; .error.code=="unavailable")'
+    check '.[0:5] | all(.[]; .error.code=="unavailable")'
 fi
 {
     printf '\n{broken\n{} {}\n'
@@ -82,6 +84,8 @@ check '.[11].error.code=="unknown_operation"'
 if [[ $mode == native-shirudo ]]; then
     invoke m 'artifact inspect' '{"base64":"AA=="}' | session 0
     check '.[0].error.code=="invalid_data"'
+    { invoke d1 'digest normalize' '["\u0000"]'; invoke d2 'digest normalize' '["invalid"]'; } | session 0
+    check 'map(.id)==["d1","d2"] and map(.error.code)==["invalid_arguments","invalid_data"]'
 fi
 printf '{"schema":1,"id":"crlf","op":"shutdown"}\r\n' | session 0
 check '.[0].id=="crlf" and .[0].ok'

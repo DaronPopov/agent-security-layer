@@ -8,6 +8,12 @@ use crate::domain::{ArtifactError, AttachmentError};
 
 #[allow(unsafe_code)]
 unsafe extern "C" {
+    fn asl_shirudo_normalize_digest_v1(
+        input: *const u8,
+        length: usize,
+        output: *mut u8,
+        capacity: usize,
+    ) -> i32;
     fn asl_shirudo_compare_selectors_v1(
         a: *const u8,
         a_len: usize,
@@ -103,6 +109,21 @@ pub(crate) fn compare_selectors(a: &[u8], b: &[u8]) -> i32 {
     // SAFETY: both slices remain readable for their exact lengths. C only
     // reads them synchronously and frees all native layouts before return.
     unsafe { asl_shirudo_compare_selectors_v1(a.as_ptr(), a.len(), b.as_ptr(), b.len()) }
+}
+
+#[allow(unsafe_code)]
+pub(crate) fn normalize_digest(input: &[u8], output: &mut [u8; 72]) -> i32 {
+    // SAFETY: input is readable for its exact length. The exclusive output
+    // array supplies 72 writable byte-aligned bytes disjoint from the input.
+    // C accesses the buffers synchronously and retains neither pointer.
+    unsafe {
+        asl_shirudo_normalize_digest_v1(
+            input.as_ptr(),
+            input.len(),
+            output.as_mut_ptr(),
+            output.len(),
+        )
+    }
 }
 
 #[cfg(test)]

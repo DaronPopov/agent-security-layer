@@ -41,6 +41,7 @@ fn main() {
         root.join("native/shirudo/attachment.c"),
         root.join("native/shirudo/artifact.c"),
         root.join("native/shirudo/condition.c"),
+        root.join("native/shirudo/digest.c"),
         root.join("native/shirudo/selector.c"),
         root.join("native/system/resource.c"),
         upstream.join("util/bpm_tree_overlap.c"),

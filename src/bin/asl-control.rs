@@ -23,6 +23,8 @@ enum Failure {
     Usage,
     #[cfg(feature = "native-shirudo")]
     Data,
+    #[cfg(feature = "native-shirudo")]
+    ResourceExhausted,
     #[cfg(not(feature = "native-shirudo"))]
     Unavailable,
     Backend,
@@ -35,6 +37,8 @@ impl Failure {
             Self::Usage => (64, "invalid command arguments"),
             #[cfg(feature = "native-shirudo")]
             Self::Data => (65, "invalid tool input"),
+            #[cfg(feature = "native-shirudo")]
+            Self::ResourceExhausted => (75, "tool resource exhausted"),
             #[cfg(not(feature = "native-shirudo"))]
             Self::Unavailable => (69, "native-shirudo unavailable"),
             Self::Backend => (70, "tool backend failed"),
@@ -63,6 +67,7 @@ enum Operation {
     Inspect,
     Evaluate,
     Compare,
+    NormalizeDigest,
 }
 
 #[cfg(feature = "native-shirudo")]
@@ -73,6 +78,7 @@ impl Operation {
             Self::Inspect => "artifact inspect",
             Self::Evaluate => "condition evaluate",
             Self::Compare => "selector compare",
+            Self::NormalizeDigest => "digest normalize",
         }
     }
 }
@@ -86,6 +92,7 @@ fn operation(args: &[OsString]) -> Result<Operation, Failure> {
         (Some("artifact"), Some("inspect"), 0) => Ok(Operation::Inspect),
         (Some("condition"), Some("evaluate"), 1 | 2) => Ok(Operation::Evaluate),
         (Some("selector"), Some("compare"), 1..) => Ok(Operation::Compare),
+        (Some("digest"), Some("normalize"), 1) => Ok(Operation::NormalizeDigest),
         _ => Err(Failure::Usage),
     }
 }

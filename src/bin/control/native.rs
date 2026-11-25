@@ -3,6 +3,7 @@
 use std::ffi::{CString, OsString};
 use std::io::{self, Read};
 
+use agent_security_layer::digest::{DigestError, normalize_sha256_digest};
 use agent_security_layer::resource::ResourceLimit;
 use agent_security_layer::shirudo::{
     ArtifactBackend, ArtifactDirective, ArtifactError, AttachmentError,
@@ -23,6 +24,7 @@ pub(super) fn evaluate(command: &Operation, operands: &[OsString]) -> Result<Str
         Operation::Inspect => inspect(),
         Operation::Evaluate => evaluate_condition(operands),
         Operation::Compare => selector::compare(operands),
+        Operation::NormalizeDigest => normalize_digest(&operands[0]),
     }
 }
 
@@ -118,4 +120,16 @@ fn evaluate_condition(args: &[OsString]) -> Result<String, Failure> {
         condition::ReleasePrefixOutcome::MissingRelease => "missing_release",
     };
     Ok(format!("\"outcome\":\"{value}\""))
+}
+
+fn normalize_digest(operand: &OsString) -> Result<String, Failure> {
+    let digest =
+        normalize_sha256_digest(operand.as_encoded_bytes()).map_err(|error| match error {
+            DigestError::Malformed => Failure::Data,
+            DigestError::ResourceExhausted => Failure::ResourceExhausted,
+            DigestError::UnexpectedNativeStatus(_) | DigestError::UnexpectedNativeResult => {
+                Failure::Backend
+            }
+        })?;
+    Ok(format!(r#""digest":"{digest}""#))
 }

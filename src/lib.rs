@@ -14,6 +14,10 @@ mod native;
 #[forbid(unsafe_code)]
 pub mod condition;
 #[cfg(feature = "native-shirudo")]
+#[path = "shirudo/digest.rs"]
+#[forbid(unsafe_code)]
+pub mod digest;
+#[cfg(feature = "native-shirudo")]
 #[path = "shirudo/selector.rs"]
 #[forbid(unsafe_code)]
 pub mod selector;

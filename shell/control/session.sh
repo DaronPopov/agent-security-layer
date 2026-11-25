@@ -43,6 +43,7 @@ tool_error() {
     case $1 in
         5|6) printf '%s' invalid_tool_output ;;
         64) printf '%s' invalid_arguments ;;
+        75) printf '%s' resource_exhausted ;;
         65) printf '%s' invalid_data ;;
         69) printf '%s' unavailable ;;
         74) printf '%s' io_failure ;;
