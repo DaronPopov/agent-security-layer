@@ -5,6 +5,8 @@ register_tools() {
         'help|local|-'
         'capabilities|local|-'
         'session|local|-'
+        'batch|packaged|PARALLELISM ADDRESS_SPACE_MIB JSON_ARGV ...'
+        'batch-cgroup|packaged|PARALLELISM MEMORY_MIB JSON_ARGV ...'
         'authority observe|native|-'
         'artifact inspect|native|< ARTIFACT'
         'condition evaluate|native|PREFIX [RELEASE]'
@@ -89,6 +91,19 @@ dispatch_request() {
                     session) start_session ;;
                 esac
                 return
+                ;;
+            packaged)
+                [[ $command == "$first" ]] || continue
+                local batch=$asl_root/target/release/asl-batch
+                asl_is_executable "$batch" || asl_fail "$asl_unavailable" 'Use the ASL image for the packaged batch runner.'
+                if [[ $first == batch-cgroup ]]; then
+                    # shellcheck source=shell/control/batch-cgroup.sh
+                    source "$asl_root/shell/control/batch-cgroup.sh"
+                    batch_cgroup_available "${ASL_BATCH_CGROUP_ROOT-/sys/fs/cgroup}" ||
+                        asl_fail "$asl_unavailable" 'Batch requires a writable delegated cgroup v2 subtree with memory enabled.'
+                    exec /usr/bin/env ASL_BATCH_CGROUP_MODE=1 "$batch" inside "$@"
+                fi
+                exec /usr/bin/env -u ASL_BATCH_CGROUP_MODE "$batch" inside "$@"
                 ;;
             operator)
                 [[ $command == "$first" ]] || continue

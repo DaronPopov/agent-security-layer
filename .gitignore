@@ -1,2 +1,4 @@
 /target/
 /foreign-repos/
+
+/container/batch/target/

@@ -25,3 +25,8 @@ qualification/test.sh
 !container/loader-evidence.sh
 !container/build-debs.sha256
 !container/runtime-debs.sha256
+!container/batch/
+!container/batch/Cargo.toml
+!container/batch/Cargo.lock
+!container/batch/src/
+!container/batch/src/*.rs

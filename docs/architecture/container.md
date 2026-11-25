@@ -21,3 +21,40 @@ Runtime uses a separate network namespace with no configured external network, U
 Shirudo BSD-2-Clause terms and attribution ship under `/usr/share/doc/shirudo`. The compiled, dual-licensed libbpf implementation is carried under its BSD-2-Clause option, with source-derived copyright and SPDX notices in the image. Distro package copyright records remain under `/usr/share/doc`. The checked-in upstream checkout stays independently maintained. The same-host release archive matched across three measured production builds. Raw Docker build outputs, cross-host builds, offline builds and attestation reproducibility remain separate claims.
 
 The image owns userspace files. Docker supplies namespaced procfs, sysfs and cgroup observations from the **shared host kernel**. BPF LSM, signed BPF support, kernel ABI/BTF compatibility, filesystem initialization, keyrings and attestation depend on a separately qualified target. Neither container qualification nor structural inspection establishes host enforcement. [Docker runtime options](https://docs.docker.com/reference/cli/docker/container/run/) · [PASS 13 qualification](../pass-13/final-report.md) · [PASS 13.1 reproduction](../pass-13-1/final-report.md)
+
+## Concurrent one-shot workers
+
+The ASL image includes a Tokio supervisor and its worker launcher. In-image `batch` runs several fresh adapter processes in the same container. The supervisor sets a hard and soft `RLIMIT_AS` on each adapter before exec. This bounds virtual address space, including mappings. Resident memory accounting remains at the container cgroup. The shipping launcher maintains its aggregate cap and confinement settings. The image needs no Docker socket or new runtime mount.
+
+```bash
+ASL_PRODUCTION_IMAGE=asl:packaged-batch container/run.sh production batch 2 128 \
+  '["guard","compare-name","shirudo_bpffs_s","shirudo_bpffs_sb"]' \
+  '["condition","evaluate","6.8","6.8.12"]'
+bash tests/container_batch_image.sh asl:packaged-batch
+```
+
+The numeric arguments are max concurrent workers (1–8) and address space in MiB per worker (32–512). Up to 64 JSON argv arrays are accepted, with 8 KiB and 128 strings per job. The allowlist covers argv-only one-shot commands. Artifact stdin, sessions and CLI qualification stay outside batch routing. Successful schema-1 records are emitted in request order after the batch drains. Failed jobs emit diagnostics with a one-based position and cause nonzero exit. Each captured stream retains at most 4 KiB. SIGINT and SIGTERM stop admission and drain timed workers.
+
+The operator-side batch mode remains available for actual per-worker cgroup memory accounting. It runs the same Rust supervisor on the host with an immutable production image ID as its first argument. Each task launches its own container with that memory cap, no additional swap, and the established confinement flags. The stock shared image has no writable cgroup delegation. Virtual address space and cgroup-accounted memory are distinct limits.
+
+```bash
+cargo build --locked --manifest-path container/batch/Cargo.toml --target-dir target/container-batch
+image=$(docker image inspect --format '{{.Id}}' asl:packaged-batch)
+bash tests/container_batch.sh "$image"
+```
+
+Tokio supplies async child I/O and signal handling for the short-lived supervisor. The separate batch lockfile keeps the original ASL package independently buildable offline. The image build fetches checksum-locked batch crates, builds them with networking disabled, and includes the batch binary and crate licenses in the final image. Neither Cargo nor crate sources are required at runtime.
+
+### Operator-delegated cgroup batch mode
+
+`batch-cgroup` is an in-image mode for per-worker accounting with cgroup v2. Bash creates one leaf per worker, sets and verifies `memory.max` and `memory.swap.max=0`, and moves the child into the leaf before executing native ASL code. Tokio owns the worker slot until the helper exits. The helper uses Landlock to deny worker filesystem writes, including changing the cap or moving out of its cgroup. It classifies a confirmed cgroup OOM separately in diagnostics and removes the leaf on completion.
+
+The host launcher `container/run.sh delegated-batch` omits the shared Docker memory and swap flags for this mode. The operator supplies an already configured Docker OCI runtime via `ASL_DELEGATED_RUNTIME`. That runtime must expose a writable, memory-enabled cgroup v2 parent inside the container, and the supervisor must run in a leaf from which it can migrate children into sibling leaves. Set `ASL_BATCH_CGROUP_ROOT` if that parent is mounted at a path other than `/sys/fs/cgroup`. Any ancestor budget still applies.
+
+```bash
+ASL_DELEGATED_RUNTIME=operator-configured-runtime \
+ASL_PRODUCTION_IMAGE=asl:packaged-batch \
+  container/run.sh delegated-batch 2 128 '["authority","observe"]'
+```
+
+The stock Docker runtime exposes a read-only cgroup mount and is rejected before worker admission. The kernel enforcement path can be checked without changing the Docker daemon by running `bash tests/batch_cgroup.sh` in a user systemd session. That test provisions a disposable scope, verifies a 32 MiB cap and zero swap, checks that the protected worker cannot change its cap or migrate, triggers a real cgroup OOM, and verifies leaf cleanup. The standard production launch and the packaged address-space batch mode retain the shared 512 MiB container cap.

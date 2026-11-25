@@ -59,7 +59,7 @@ fn source_files(root: &Path, directory: &Path, files: &mut Vec<(usize, String)>)
         if kind.is_dir() {
             if !matches!(
                 relative.to_str(),
-                Some(".git" | "target" | "foreign-repos" | "vendor")
+                Some(".git" | "target" | "foreign-repos" | "vendor" | "container/batch/target")
             ) {
                 source_files(root, &path, files)?;
             }

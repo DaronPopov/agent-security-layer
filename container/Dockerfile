@@ -24,6 +24,10 @@ RUN git init foreign-repos/shirudo \
  && git -C foreign-repos/shirudo fetch --depth=1 https://github.com/shirudo-dev/shirudo.git 3dced1795c8772836f65e3efbcabd1f52f3de022 \
  && git -C foreign-repos/shirudo checkout --detach FETCH_HEAD \
  && cargo build --locked --offline --release --features native-shirudo --bins --example qualify_memlock
+COPY container/batch/Cargo.toml container/batch/Cargo.lock batch/
+COPY container/batch/src/ batch/src/
+RUN cargo fetch --locked --manifest-path batch/Cargo.toml --target x86_64-unknown-linux-gnu
+RUN --network=none cargo build --locked --offline --release --manifest-path batch/Cargo.toml --target-dir target
 ADD --checksum=sha256:f3e660ce7b1e0cea8d3d1c19d8f3a75097c8aa9cf1dbc10b7ad81abfa2134a9b https://github.com/shirudo-dev/shirudo/releases/download/test-kernel-45212180772/kernel-packages-x86-64-ci.zip /tmp/kernel.zip
 RUN unzip -p /tmp/kernel.zip '*.btf' > /tmp/pinned.btf \
  && echo '10691e174523db0154c2ff1887d85fbba7003aa400589142110e0b5ac01a23e5  /tmp/pinned.btf' | sha256sum -c - \
@@ -38,11 +42,16 @@ RUN unzip -p /tmp/kernel.zip '*.btf' > /tmp/pinned.btf \
  && test "$(wc -l < /evidence/native-abi.txt)" -eq 7
 RUN set -eu; cd /evidence; \
     echo '49e0e8054b0fff0d7c51879db05cedc6ca9c29f7c1c5004a85306bef1dba6301  build-packages.tsv' | sha256sum -c -; \
+    mkdir -p /evidence/batch-licenses; \
+    cd /root/.cargo/registry/src; \
+    find . -mindepth 3 -maxdepth 3 -type f -iname 'license*' \
+        -exec cp --parents -t /evidence/batch-licenses -- {} +; \
+    test -n "$(find /evidence/batch-licenses -type f -print -quit)"; \
     cd /build/foreign-repos/shirudo; \
     find vendor/libbpf -type f \( -name '*.c' -o -name '*.h' \) \
         -exec grep -H -Ei 'SPDX-License-Identifier:|Copyright' {} + \
         | LC_ALL=C sort > /evidence/libbpf-notices.txt; \
-    for file in shirudo tools/shirudo-build/shirudo-build /build/target/release/asl-control /build/target/release/asl-memlock-exec; do \
+    for file in shirudo tools/shirudo-build/shirudo-build /build/target/release/asl-control /build/target/release/asl-memlock-exec /build/target/release/asl-batch; do \
         readelf -l -d "$file" | grep -E 'Requesting program interpreter|\(NEEDED\)|RPATH|RUNPATH' > "/evidence/${file##*/}.elf"; \
     done
 
@@ -58,7 +67,7 @@ RUN --network=none --mount=type=bind,source=container,target=/input \
  && sed -Ei "s/^((systemd-network|tss):[!*]+:)[0-9]+:/\\1$days:/" /etc/shadow /etc/shadow-
 WORKDIR /opt/asl
 COPY shell/ shell/
-COPY --from=build /build/target/release/asl-control /build/target/release/asl-memlock-exec target/release/
+COPY --from=build /build/target/release/asl-control /build/target/release/asl-memlock-exec /build/target/release/asl-batch target/release/
 COPY --from=build /build/foreign-repos/shirudo/shirudo /build/foreign-repos/shirudo/tools/shirudo-build/shirudo-build bin/
 COPY --from=build /build/foreign-repos/shirudo/LICENSE /build/foreign-repos/shirudo/AUTHORS.md /usr/share/doc/shirudo/
 COPY --from=build /evidence/ /usr/share/asl/

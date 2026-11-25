@@ -1,0 +1,12 @@
+[package]
+name = "asl-batch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.0"
+publish = false
+
+[dependencies]
+tokio = { version = "=1.54.1", features = ["io-util", "macros", "process", "rt", "signal"] }
+
+[lints.rust]
+unsafe_code = "deny"
