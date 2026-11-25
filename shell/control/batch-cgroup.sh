@@ -11,14 +11,20 @@ batch_cgroup_available() {
     grep -Fxq "$BASHPID" "$parent/supervisor/cgroup.procs"
 }
 
-batch_cgroup_run() (
-    local parent=$1 limit=$2
-    shift 2
-    local leaf status=0
-    leaf=$(mktemp -d -- "$parent/asl.XXXXXXXXXXXX") || exit 74
+batch_cgroup_run() {
+    local parent=$1 limit=$2 identity=$3
+    shift 3
+    [[ $identity =~ ^asl-[a-f0-9-]{36}-[1-9][0-9]?$ ]] || exit 64
+    local leaf=$parent/$identity status=0 phase=planned
+    if [[ -e $leaf ]]; then
+        printf 'ASL worker identity already exists: %s\n' "$leaf" >&2
+        exit 76
+    fi
     batch_cgroup_cleanup() {
         local original=$? attempt
         trap - EXIT
+        trap '' TERM INT
+        if [[ $phase == planned || ! -e $leaf ]]; then exit "$original"; fi
         if rmdir -- "$leaf" 2>/dev/null; then exit "$original"; fi
         if printf '1\n' > "$leaf/cgroup.kill"; then
             for ((attempt=0; attempt<20; attempt++)); do
@@ -26,16 +32,26 @@ batch_cgroup_run() (
                 sleep .05
             done
         fi
-        printf 'ASL worker cgroup cleanup failed: %s\n' "$leaf" >&2
-        exit 74
+        printf 'ASL worker cgroup cleanup unresolved: %s (primary status %s)\n' "$leaf" "$original" >&2
+        exit 76
     }
     # shellcheck disable=SC2329 # Invoked by the EXIT trap.
     trap batch_cgroup_cleanup EXIT
+    trap 'exit 143' TERM
+    trap 'exit 130' INT
+    phase=acquiring
+    if ! mkdir -- "$leaf"; then
+        phase=planned
+        if [[ -e $leaf ]]; then exit 76; fi
+        exit 74
+    fi
+    phase=owned
     printf '%s\n' "$limit" > "$leaf/memory.max" || exit 74
     printf '0\n' > "$leaf/memory.swap.max" || exit 74
     printf '1\n' > "$leaf/memory.oom.group" || exit 74
     [[ $(< "$leaf/memory.max") == "$limit" && $(< "$leaf/memory.swap.max") == 0 &&
        $(< "$leaf/memory.oom.group") == 1 ]] || exit 74
+    phase=executing
     /usr/bin/timeout -k 1 5 /bin/bash -euc '
         leaf=$1
         shift
@@ -49,4 +65,4 @@ batch_cgroup_run() (
         exit 75
     fi
     exit "$status"
-)
+}

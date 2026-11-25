@@ -58,3 +58,5 @@ ASL_PRODUCTION_IMAGE=asl:packaged-batch \
 ```
 
 The stock Docker runtime exposes a read-only cgroup mount and is rejected before worker admission. The kernel enforcement path can be checked without changing the Docker daemon by running `bash tests/batch_cgroup.sh` in a user systemd session. That test provisions a disposable scope, verifies a 32 MiB cap and zero swap, checks that the protected worker cannot change its cap or migrate, triggers a real cgroup OOM, and verifies leaf cleanup. The standard production launch and the packaged address-space batch mode retain the shared 512 MiB container cap.
+
+PASS 17 also requires zero swap on the delegated parent and observed memory headroom for every configured slot. The finite coordinator stops admission on signal, invocation deadline or unresolved resource ownership. See the [current batch admission, deadlines and exact recovery contract](../pass-17/contract.md).

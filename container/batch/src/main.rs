@@ -2,19 +2,22 @@
 #![forbid(unsafe_code)]
 
 use std::io::{self, Write};
+use std::path::Path;
 use std::process::ExitCode;
+use std::time::Duration;
 
 use tokio::signal::unix::{SignalKind, signal};
 use tokio::task::JoinSet;
 
 const MAX_JOBS: usize = 64;
+mod admission;
 mod worker;
 use worker::worker;
 
 struct Request {
     image: Option<String>,
     parallelism: usize,
-    memory: String,
+    memory: usize,
     jobs: Vec<String>,
 }
 
@@ -48,7 +51,7 @@ fn request() -> Option<Request> {
     Some(Request {
         image,
         parallelism,
-        memory: format!("{memory}m"),
+        memory,
         jobs,
     })
 }
@@ -56,25 +59,76 @@ fn request() -> Option<Request> {
 async fn run(request: Request) -> io::Result<ExitCode> {
     let mut term = signal(SignalKind::terminate())?;
     let mut interrupt = signal(SignalKind::interrupt())?;
+    let deadline = tokio::time::sleep(Duration::from_secs(180));
+    tokio::pin!(deadline);
+    let invocation = std::fs::read_to_string("/proc/sys/kernel/random/uuid")?;
+    let invocation = invocation.trim();
+    if invocation.len() != 36
+        || !invocation
+            .bytes()
+            .all(|b| b.is_ascii_hexdigit() || b == b'-')
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "invalid invocation UUID",
+        ));
+    }
+    if request.image.is_none()
+        && std::env::var_os("ASL_BATCH_CGROUP_MODE").is_some_and(|mode| mode == "1")
+    {
+        let parent =
+            std::env::var_os("ASL_BATCH_CGROUP_ROOT").unwrap_or_else(|| "/sys/fs/cgroup".into());
+        if let Err(error) = admission::admit(
+            Path::new(&parent),
+            request.parallelism as u64,
+            request.memory as u64,
+        ) {
+            writeln!(io::stderr(), "ASL batch admission denied: {error}")?;
+            return Ok(ExitCode::from(69));
+        }
+    }
     let mut signal_code = None;
-    let mut tasks = JoinSet::new();
-    let mut jobs = request.jobs.into_iter().enumerate();
+    let mut expired = false;
+    let mut unresolved = false;
+    let mut tasks = JoinSet::<(usize, io::Result<worker::Output>)>::new();
+    let mut jobs = request.jobs.into_iter().enumerate().peekable();
     let mut results = Vec::new();
     loop {
-        while signal_code.is_none() && tasks.len() < request.parallelism {
-            let Some((id, job)) = jobs.next() else { break };
-            let (image, memory) = (request.image.clone(), request.memory.clone());
-            tasks.spawn(async move { (id, worker(image, memory, job).await) });
-        }
-        if tasks.is_empty() {
+        let admit = signal_code.is_none()
+            && !expired
+            && !unresolved
+            && tasks.len() < request.parallelism
+            && jobs.peek().is_some();
+        if tasks.is_empty() && !admit {
+            // Give already-ready signals priority over final publication.
+            tokio::select! {
+                biased;
+                _ = term.recv(), if signal_code.is_none() => signal_code = Some(143),
+                _ = interrupt.recv(), if signal_code.is_none() => signal_code = Some(130),
+                _ = std::future::ready(()) => {}
+            }
             break;
         }
         tokio::select! {
             biased;
             _ = term.recv(), if signal_code.is_none() => signal_code = Some(143),
             _ = interrupt.recv(), if signal_code.is_none() => signal_code = Some(130),
-            completed = tasks.join_next() => {
-                results.push(completed.expect("nonempty join set"));
+            _ = &mut deadline, if !expired => expired = true,
+            completed = tasks.join_next(), if !tasks.is_empty() => {
+                let result = completed.expect("nonempty join set");
+                unresolved |= match &result {
+                    Ok((_, Ok(output))) => output.unresolved,
+                    Ok((_, Err(_))) => false,
+                    Err(_) => true,
+                };
+                results.push(result);
+            }
+            _ = std::future::ready(()), if admit => {
+                let (id, job) = jobs.next().expect("pending job");
+                let identity = format!("asl-{invocation}-{}", id + 1);
+                let image = request.image.clone();
+                let memory = format!("{}m", request.memory);
+                tasks.spawn(async move { (id, worker(image, memory, job, identity).await) });
             }
         }
     }
@@ -104,6 +158,12 @@ async fn run(request: Request) -> io::Result<ExitCode> {
     }
     if let Some(code) = signal_code {
         return Ok(ExitCode::from(code));
+    }
+    if unresolved {
+        return Ok(ExitCode::from(76));
+    }
+    if expired {
+        return Ok(ExitCode::from(124));
     }
     let mut stdout = io::stdout().lock();
     for (_, result) in results.into_iter().flatten() {

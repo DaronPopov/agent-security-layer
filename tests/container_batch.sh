@@ -26,7 +26,7 @@ until=$(date -u +%FT%T.%NZ)
 jq -es 'length==12 and all(.[]; .command=="condition evaluate" and .outcome=="matched")' "$out/results" >/dev/null
 docker events --since "$since" --until "$until" --filter type=container --format '{{json .}}' >"$out/events"
 jq -es '
-    map(select(.Actor.Attributes.name // "" | startswith("asl-batch."))) |
+    map(select(.Actor.Attributes.name // "" | startswith("asl-"))) |
     reduce .[] as $event ({live:0,peak:0,created:0,destroyed:0};
         if $event.Action=="create" then .created+=1
         elif $event.Action=="start" then .live+=1 | .peak=([.live,.peak]|max)
@@ -68,7 +68,7 @@ for ((n=0;n<64;n++)); do jobs+=("$job"); done
 supervisor=$!
 seen=
 for ((n=0;n<30;n++)); do
-    seen=$(docker ps -a --filter 'name=^/asl-batch\.' --format '{{.Names}}')
+    seen=$(docker ps -a --filter 'label=org.asl.worker' --format '{{.Names}}')
     [[ -n $seen ]] && break
     sleep .01
 done
@@ -78,7 +78,7 @@ status=0
 wait "$supervisor" || status=$?
 supervisor=
 [[ $status == 143 && ! -s $out/interrupted ]]
-[[ -z $(docker ps -a --filter 'name=^/asl-batch\.' --format '{{.Names}}') ]]
+[[ -z $(docker ps -a --filter 'label=org.asl.worker' --format '{{.Names}}') ]]
 
 asl_container_flags 8388608 32m
 docker create --name "$probe" "${docker_flags[@]:1}" --entrypoint /bin/bash "$image" -euc '
