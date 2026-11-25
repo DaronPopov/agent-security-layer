@@ -23,7 +23,7 @@ run() {
 run 0 capabilities
 [[ $(< "$temp/stdout") == *'"schema":1'* ]]
 [[ $(< "$temp/stdout") == *"\"backend\":\"$mode\""* ]]
-for command in 'authority observe' 'artifact inspect' 'condition evaluate' 'selector compare' 'digest normalize'; do
+for command in 'authority observe' 'artifact inspect' 'condition evaluate' 'selector compare' 'digest normalize' 'guard compare-name'; do
     grep -Fq "asl.sh $command" "$temp/help"
     grep -Fq "\"command\":\"$command\",\"implemented\":true,\"required_feature\":\"native-shirudo\"" "$temp/stdout"
 done
@@ -39,12 +39,13 @@ if [[ $mode == default ]]; then
     run 69 condition evaluate ''
     run 69 selector compare --
     run 69 digest normalize invalid
+    run 69 guard compare-name short full
     printf 'Default shell tools passed\n'
     exit 0
 fi
 
 run 0 capabilities
-[[ $(grep -oF '"available":true' "$temp/stdout" | wc -l) == 5 ]]
+[[ $(grep -oF '"available":true' "$temp/stdout" | wc -l) == 6 ]]
 run 0 authority observe
 expected_observation=$(< "$temp/stdout")
 parent_limits=$(ulimit -Sl):$(ulimit -Hl)
@@ -67,6 +68,12 @@ run 0 digest normalize "$digest"
 # shellcheck disable=SC2016
 run 65 digest normalize '$(touch injected)'
 [[ ! -e injected ]]
+run 0 guard compare-name shirudo_bpffs_s shirudo_bpffs_sb
+jq -e '.outcome=="matched"' "$temp/stdout" >/dev/null
+# shellcheck disable=SC2016
+run 0 guard compare-name ';$(false)' ';$(false)'
+jq -e '.outcome=="matched"' "$temp/stdout" >/dev/null
+run 65 guard compare-name abcdefghijklmnop abcdefghijklmnop
 mkfifo "$temp/stalled"
 exec {input_fd}<>"$temp/stalled"
 run 124 artifact inspect <&"$input_fd"

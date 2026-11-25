@@ -68,6 +68,7 @@ enum Operation {
     Evaluate,
     Compare,
     NormalizeDigest,
+    CompareGuardName,
 }
 
 #[cfg(feature = "native-shirudo")]
@@ -79,6 +80,7 @@ impl Operation {
             Self::Evaluate => "condition evaluate",
             Self::Compare => "selector compare",
             Self::NormalizeDigest => "digest normalize",
+            Self::CompareGuardName => "guard compare-name",
         }
     }
 }
@@ -93,6 +95,7 @@ fn operation(args: &[OsString]) -> Result<Operation, Failure> {
         (Some("condition"), Some("evaluate"), 1 | 2) => Ok(Operation::Evaluate),
         (Some("selector"), Some("compare"), 1..) => Ok(Operation::Compare),
         (Some("digest"), Some("normalize"), 1) => Ok(Operation::NormalizeDigest),
+        (Some("guard"), Some("compare-name"), 2) => Ok(Operation::CompareGuardName),
         _ => Err(Failure::Usage),
     }
 }

@@ -42,6 +42,8 @@ fn main() {
         root.join("native/shirudo/artifact.c"),
         root.join("native/shirudo/condition.c"),
         root.join("native/shirudo/digest.c"),
+        root.join("native/shirudo/guard.c"),
+        upstream.join("util/identity.c"),
         root.join("native/shirudo/selector.c"),
         root.join("native/system/resource.c"),
         upstream.join("util/bpm_tree_overlap.c"),
@@ -56,8 +58,15 @@ fn main() {
         let object = out
             .join(source.file_name().expect("source file name"))
             .with_extension("o");
+        let mut compiler = Command::new("cc");
+        if source.ends_with("util/identity.c") {
+            compiler.arg("-I").arg(upstream.join("vendor/libbpf"));
+            compiler
+                .arg("-I")
+                .arg(upstream.join("vendor/libbpf/include/uapi"));
+        }
         output(
-            Command::new("cc")
+            compiler
                 .args([
                     "-std=gnu11",
                     "-O2",

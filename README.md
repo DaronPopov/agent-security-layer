@@ -16,8 +16,8 @@ cargo test --locked --all-targets --features native-shirudo
 
 The default build exposes immutable contracts and pure memlock policy.
 On Linux x86-64 GNU, `native-shirudo` adds artifact inspection, condition and
-selector operations, OCI SHA-256 digest normalization, and execution admission. It requires Git, a compatible
-C compiler and `ar`, Linux/glibc headers, and an independent pristine
+selector operations, OCI SHA-256 digest normalization, BPF guard-name comparison,
+and execution admission. It requires Git, a compatible C compiler and `ar`, Linux/glibc headers, and an independent pristine
 `foreign-repos/shirudo` checkout at
 `3dced1795c8772836f65e3efbcabd1f52f3de022`. Shirudo is independently maintained
 and licensed upstream. [Shirudo source and license](https://github.com/shirudo-dev/shirudo/tree/3dced1795c8772836f65e3efbcabd1f52f3de022)
@@ -37,6 +37,7 @@ shell/asl.sh artifact inspect < docs/pass-03/qualification/structural-java.upatc
 shell/asl.sh condition evaluate '6.8' '6.8.12'
 shell/asl.sh selector compare --arch x86_64 -- --arch aarch64
 shell/asl.sh digest normalize "sha256:$(printf '%064d' 0)"
+shell/asl.sh guard compare-name shirudo_bpffs_s shirudo_bpffs_sb
 ```
 
 Machine-readable commands emit a single schema-1 JSON line on success and

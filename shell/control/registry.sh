@@ -10,6 +10,7 @@ register_tools() {
         'condition evaluate|native|PREFIX [RELEASE]'
         'selector compare|native|[LEFT_FIELDS] -- [RIGHT_FIELDS]'
         'digest normalize|native|OCI_SHA256_DIGEST'
+        'guard compare-name|native|NAME EXPECTED_NAME'
         'qualify-memlock|operator|NEW_RESULTS_DIR OPERATOR OPERATOR_SHA256 BUILDER BUILDER_SHA256 LOADER_DIR'
     )
 }

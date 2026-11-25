@@ -35,7 +35,7 @@ RUN unzip -p /tmp/kernel.zip '*.btf' > /tmp/pinned.btf \
  && dpkg-query -W > /evidence/build-packages.tsv \
  && readelf -Ws "$(find target/release -name libasl_shirudo_native.a -print -quit)" \
     | awk '/GLOBAL.*HIDDEN.*asl_.*v1/ {print $NF}' | sort -u > /evidence/native-abi.txt \
- && test "$(wc -l < /evidence/native-abi.txt)" -eq 6
+ && test "$(wc -l < /evidence/native-abi.txt)" -eq 7
 RUN set -eu; cd /evidence; \
     echo '49e0e8054b0fff0d7c51879db05cedc6ca9c29f7c1c5004a85306bef1dba6301  build-packages.tsv' | sha256sum -c -; \
     cd /build/foreign-repos/shirudo; \

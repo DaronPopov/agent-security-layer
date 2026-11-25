@@ -21,12 +21,13 @@ artifact=$root/docs/pass-03/qualification/structural-java.upatch
 
 run_production help | grep -F 'asl.sh session' >/dev/null
 run_production capabilities | jq -e '.backend=="native-shirudo" and
-    (.tools|length)==5 and all(.tools[]; .available)' >/dev/null
-for operation in 'authority observe' 'artifact inspect' 'condition evaluate' 'selector compare' 'digest normalize'; do
+    (.tools|length)==6 and all(.tools[]; .available)' >/dev/null
+for operation in 'authority observe' 'artifact inspect' 'condition evaluate' 'selector compare' 'digest normalize' 'guard compare-name'; do
     read -r -a args <<< "$operation"
     case $operation in
         'condition evaluate') args+=(6.8 6.8.12) ;;
         'selector compare') args+=(--arch x86_64 -- --arch aarch64) ;;
+        'guard compare-name') args+=(shirudo_bpffs_s shirudo_bpffs_sb) ;;
         'digest normalize') args+=("sha256:$(printf '%064d' 0)") ;;
     esac
     run_production "${args[@]}" < "$artifact" > "$temp/container.result"
@@ -45,12 +46,14 @@ printf 'bad artifact' | run_production artifact inspect > "$temp/out" 2> "$temp/
     printf 'not JSON\n'
     printf '%s\n' '{"schema":1,"id":"r","op":"invoke","tool":"authority observe","args":[]}' \
         "{\"schema\":1,\"id\":\"digest\",\"op\":\"invoke\",\"tool\":\"digest normalize\",\"args\":[\"sha256:$(printf '%064d' 0)\"]}" \
+        '{"schema":1,"id":"guard","op":"invoke","tool":"guard compare-name","args":["shirudo_bpffs_s","shirudo_bpffs_sb"]}' \
         '{"schema":1,"id":"reset","op":"reset"}' '{"schema":1,"id":"bye","op":"shutdown"}'
 } | run_production session > "$temp/session" 2> "$temp/stderr"
 test ! -s "$temp/stderr"
-jq -es 'length==5 and .[0].error.code=="malformed_json" and
+jq -es 'length==6 and .[0].error.code=="malformed_json" and
     .[1].result.hard_bytes==8388608 and .[2].result.digest==("sha256:" + ("0"*64)) and
-    .[3].result.requests_used==4 and .[4].result.state=="closed"' \
+    .[3].id=="guard" and .[3].result.outcome=="matched" and
+    .[4].result.requests_used==5 and .[5].result.state=="closed"' \
     "$temp/session" >/dev/null
 run_production session </dev/null > "$temp/empty"
 test ! -s "$temp/empty"

@@ -8,6 +8,12 @@ use crate::domain::{ArtifactError, AttachmentError};
 
 #[allow(unsafe_code)]
 unsafe extern "C" {
+    fn asl_shirudo_guard_name_v1(
+        name: *const u8,
+        name_len: usize,
+        full: *const u8,
+        full_len: usize,
+    ) -> i32;
     fn asl_shirudo_normalize_digest_v1(
         input: *const u8,
         length: usize,
@@ -124,6 +130,13 @@ pub(crate) fn normalize_digest(input: &[u8], output: &mut [u8; 72]) -> i32 {
             output.len(),
         )
     }
+}
+
+#[allow(unsafe_code)]
+pub(crate) fn guard_name(name: &[u8], full: &[u8]) -> i32 {
+    // SAFETY: each borrowed slice is readable for its exact byte length.
+    // C validates lengths before reading and retains neither pointer.
+    unsafe { asl_shirudo_guard_name_v1(name.as_ptr(), name.len(), full.as_ptr(), full.len()) }
 }
 
 #[cfg(test)]

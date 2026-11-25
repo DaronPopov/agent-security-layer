@@ -4,6 +4,7 @@ use std::ffi::{CString, OsString};
 use std::io::{self, Read};
 
 use agent_security_layer::digest::{DigestError, normalize_sha256_digest};
+use agent_security_layer::guard::{GuardNameError, GuardNameMatch, compare_guard_name};
 use agent_security_layer::resource::ResourceLimit;
 use agent_security_layer::shirudo::{
     ArtifactBackend, ArtifactDirective, ArtifactError, AttachmentError,
@@ -25,6 +26,7 @@ pub(super) fn evaluate(command: &Operation, operands: &[OsString]) -> Result<Str
         Operation::Evaluate => evaluate_condition(operands),
         Operation::Compare => selector::compare(operands),
         Operation::NormalizeDigest => normalize_digest(&operands[0]),
+        Operation::CompareGuardName => compare_guard(operands),
     }
 }
 
@@ -132,4 +134,20 @@ fn normalize_digest(operand: &OsString) -> Result<String, Failure> {
             }
         })?;
     Ok(format!(r#""digest":"{digest}""#))
+}
+
+fn compare_guard(operands: &[OsString]) -> Result<String, Failure> {
+    let outcome = compare_guard_name(
+        operands[0].as_encoded_bytes(),
+        operands[1].as_encoded_bytes(),
+    )
+    .map_err(|error| match error {
+        GuardNameError::InvalidInput => Failure::Data,
+        GuardNameError::UnexpectedNativeStatus(_) => Failure::Backend,
+    })?;
+    let outcome = match outcome {
+        GuardNameMatch::Matched => "matched",
+        GuardNameMatch::NotMatched => "not_matched",
+    };
+    Ok(format!(r#""outcome":"{outcome}""#))
 }
