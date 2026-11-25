@@ -43,8 +43,8 @@ RUN unzip -p /tmp/kernel.zip '*.btf' > /tmp/pinned.btf \
 RUN set -eu; cd /evidence; \
     echo '49e0e8054b0fff0d7c51879db05cedc6ca9c29f7c1c5004a85306bef1dba6301  build-packages.tsv' | sha256sum -c -; \
     mkdir -p /evidence/batch-licenses; \
-    cd /root/.cargo/registry/src; \
-    find . -mindepth 3 -maxdepth 3 -type f -iname 'license*' \
+    cd /root/.cargo/registry/src/index.crates.io-*; \
+    find . -mindepth 2 -maxdepth 2 -type f -iname 'license*' \
         -exec cp --parents -t /evidence/batch-licenses -- {} +; \
     test -n "$(find /evidence/batch-licenses -type f -print -quit)"; \
     cd /build/foreign-repos/shirudo; \

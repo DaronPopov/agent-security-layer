@@ -100,7 +100,7 @@ dispatch_request() {
                     # shellcheck source=shell/control/batch-cgroup.sh
                     source "$asl_root/shell/control/batch-cgroup.sh"
                     batch_cgroup_available "${ASL_BATCH_CGROUP_ROOT-/sys/fs/cgroup}" ||
-                        asl_fail "$asl_unavailable" 'Batch requires a writable delegated cgroup v2 subtree with memory enabled.'
+                        asl_fail "$asl_unavailable" 'Batch requires a writable delegated cgroup v2 parent with a finite memory cap and supervisor leaf.'
                     exec /usr/bin/env ASL_BATCH_CGROUP_MODE=1 "$batch" inside "$@"
                 fi
                 exec /usr/bin/env -u ASL_BATCH_CGROUP_MODE "$batch" inside "$@"

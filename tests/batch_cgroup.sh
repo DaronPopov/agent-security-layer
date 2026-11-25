@@ -13,6 +13,8 @@ parent=/sys/fs/cgroup${membership#0::}
 mkdir "$parent/supervisor"
 printf '%s\n' "$$" > "$parent/supervisor/cgroup.procs"
 printf '+memory\n' > "$parent/cgroup.subtree_control"
+if batch_cgroup_available "$parent"; then exit 90; fi
+printf '134217728\n' > "$parent/memory.max"
 batch_cgroup_available "$parent"
 # shellcheck disable=SC2016 # Expanded by the protected worker shell.
 batch_cgroup_run "$parent" 33554432 /bin/bash -euc '
@@ -25,9 +27,36 @@ batch_cgroup_run "$parent" 33554432 /bin/bash -euc '
     test "$(cat "$group/memory.max")" = 33554432
     read -r after < /proc/self/cgroup
     test "$after" = "$membership"
+    for fd in /proc/"$$"/fd/*; do
+        target=$(readlink "$fd") || continue
+        [[ $target != /sys/fs/cgroup/* ]]
+    done
+    printf "Worker memory.peak=%s\n" "$(cat "$group/memory.peak")"
 ' _ "$parent" 2>/dev/null
 status=0
 batch_cgroup_run "$parent" 33554432 /bin/bash -euc 'printf -v held "%*s" 100663296 x' 2>/dev/null || status=$?
 [[ $status == 75 ]]
+status=0
+batch_cgroup_run "$parent" 33554432 /bin/bash -euc 'kill -KILL "$$"' 2>/dev/null || status=$?
+[[ $status == 137 ]]
+status=0
+batch_cgroup_run "$parent" 33554432 /bin/bash -euc 'sleep 20' 2>/dev/null || status=$?
+[[ $status == 124 ]]
+status=0
+batch_cgroup_run "$parent" invalid /bin/echo "unexpected dispatch" 2>/dev/null || status=$?
+[[ $status == 74 ]]
+status=0
+batch_cgroup_run "$parent/missing" 33554432 /bin/echo "unexpected dispatch" 2>/dev/null || status=$?
+[[ $status == 74 ]]
+batch_cgroup_run "$parent" 33554432 /bin/bash -c 'sleep 20 & exit 0' 2>/dev/null
 [[ -z $(find "$parent" -mindepth 1 -maxdepth 1 -type d -name 'asl.*' -print -quit) ]]
+printf 'Parent memory.max=%s memory.peak=%s\n' "$(cat "$parent/memory.max")" "$(cat "$parent/memory.peak")"
+ancestor=$parent
+while [[ $ancestor != /sys/fs/cgroup ]]; do
+    if [[ -r $ancestor/memory.max ]]; then
+        printf 'Ancestor %s memory.max=%s\n' "${ancestor##*/}" "$(< "$ancestor/memory.max")"
+    fi
+    ancestor=${ancestor%/*}
+done
+awk '$1=="oom" || $1=="oom_kill" {print "Parent event", $0}' "$parent/memory.events"
 printf '%s\n' 'Delegated cap, denied worker writes, cgroup OOM and cleanup passed.'

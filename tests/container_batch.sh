@@ -42,6 +42,26 @@ status=0
 jq -es 'length==1 and .[0].outcome=="matched"' "$out/mixed" >/dev/null
 grep -Fq 'ASL job 1 failed' "$out/errors"
 
+status=0
+"$batch" "$image" 9 128 "$job" >"$out/invalid" 2>&1 || status=$?
+[[ $status == 64 ]]
+status=0
+"$batch" "$image" 2 31 "$job" >"$out/invalid" 2>&1 || status=$?
+[[ $status == 64 ]]
+status=0
+"$batch" "sha256:$(printf '%064d' 0)" 1 32 "$job" >"$out/missing" 2>"$out/missing-err" || status=$?
+[[ $status == 1 && ! -s $out/missing ]]
+grep -Fq 'ASL job 1 failed' "$out/missing-err"
+
+"$batch" "$image" 2 32 "$job" '["condition","evaluate","6.8","7.0"]' >"$out/parallel-a" &
+supervisor=$!
+"$batch" "$image" 2 32 "$job" >"$out/parallel-b"
+wait "$supervisor"
+supervisor=
+jq -es 'length==2 and map(.outcome)==["matched","not_matched"]' "$out/parallel-a" >/dev/null
+jq -es 'length==1 and .[0].outcome=="matched"' "$out/parallel-b" >/dev/null
+
+
 jobs=()
 for ((n=0;n<64;n++)); do jobs+=("$job"); done
 "$batch" "$image" 2 128 "${jobs[@]}" >"$out/interrupted" &

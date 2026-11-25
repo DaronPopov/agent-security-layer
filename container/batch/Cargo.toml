@@ -6,7 +6,7 @@ rust-version = "1.100.0"
 publish = false
 
 [dependencies]
-tokio = { version = "=1.54.1", features = ["io-util", "macros", "process", "rt", "signal"] }
+tokio = { version = "=1.54.1", features = ["io-util", "macros", "process", "rt", "signal", "time"] }
 
 [lints.rust]
 unsafe_code = "deny"

@@ -1,17 +1,15 @@
-//! Host-side bounded supervision of independent ASL one-shot workers.
+//! Invocation-scoped bounded supervision of independent ASL one-shot workers.
 #![forbid(unsafe_code)]
 
 use std::io::{self, Write};
-use std::path::PathBuf;
-use std::process::{ExitCode, Stdio};
+use std::process::ExitCode;
 
-use tokio::io::{AsyncRead, AsyncReadExt};
-use tokio::process::Command;
 use tokio::signal::unix::{SignalKind, signal};
 use tokio::task::JoinSet;
 
 const MAX_JOBS: usize = 64;
-const PIPE_LIMIT: usize = 4096;
+mod worker;
+use worker::worker;
 
 struct Request {
     image: Option<String>,
@@ -55,60 +53,13 @@ fn request() -> Option<Request> {
     })
 }
 
-async fn capture(mut pipe: impl AsyncRead + Unpin) -> io::Result<(Vec<u8>, bool)> {
-    let mut kept = Vec::new();
-    let mut buffer = [0; 1024];
-    let mut overflow = false;
-    loop {
-        let count = pipe.read(&mut buffer).await?;
-        if count == 0 {
-            return Ok((kept, overflow));
-        }
-        let keep = count.min(PIPE_LIMIT - kept.len());
-        kept.extend_from_slice(&buffer[..keep]);
-        overflow |= keep != count;
-    }
-}
-
-type Output = (bool, Vec<u8>, Vec<u8>);
-
-async fn worker(image: Option<String>, memory: String, job: String) -> io::Result<Output> {
-    let (script, target) = match image {
-        Some(image) => (
-            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../batch-worker.sh"),
-            image,
-        ),
-        None => (
-            PathBuf::from("/opt/asl/shell/control/batch-worker.sh"),
-            "/opt/asl/target/release/asl-control".into(),
-        ),
-    };
-    let mut child = Command::new("/bin/bash")
-        .arg(script)
-        .args([target, memory, job])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()?;
-    let stdout = tokio::spawn(capture(child.stdout.take().expect("piped stdout")));
-    let stderr = tokio::spawn(capture(child.stderr.take().expect("piped stderr")));
-    let status = child.wait().await;
-    let (out, out_overflow) = stdout.await??;
-    let (mut err, err_overflow) = stderr.await??;
-    if out_overflow || err_overflow {
-        err.extend_from_slice(b"ASL worker output exceeded its capture limit\n");
-        return Ok((false, Vec::new(), err));
-    }
-    Ok((status?.success(), out, err))
-}
-
 async fn run(request: Request) -> io::Result<ExitCode> {
     let mut term = signal(SignalKind::terminate())?;
     let mut interrupt = signal(SignalKind::interrupt())?;
     let mut signal_code = None;
     let mut tasks = JoinSet::new();
     let mut jobs = request.jobs.into_iter().enumerate();
-    let (mut failed, mut results) = (false, Vec::new());
+    let mut results = Vec::new();
     loop {
         while signal_code.is_none() && tasks.len() < request.parallelism {
             let Some((id, job)) = jobs.next() else { break };
@@ -123,34 +74,44 @@ async fn run(request: Request) -> io::Result<ExitCode> {
             _ = term.recv(), if signal_code.is_none() => signal_code = Some(143),
             _ = interrupt.recv(), if signal_code.is_none() => signal_code = Some(130),
             completed = tasks.join_next() => {
-                match completed {
-                    Some(Ok((id, Ok((true, out, err))))) => {
-                        results.push((id, out));
-                        let _ = io::stderr().write_all(&err);
-                    }
-                    Some(Ok((id, result))) => {
-                        failed = true;
-                        eprintln!("ASL job {} failed", id + 1);
-                        match result {
-                            Ok((_, _, err)) => { let _ = io::stderr().write_all(&err); }
-                            Err(error) => eprintln!("{error}"),
-                        }
-                    }
-                    _ => {
-                        failed = true;
-                        eprintln!("ASL worker supervision failed");
-                    }
+                results.push(completed.expect("nonempty join set"));
+            }
+        }
+    }
+    // Publish only after every wrapper has completed. A stalled consumer
+    // cannot prevent timeout handling, cleanup, or admitting the next job.
+    results.sort_unstable_by_key(|result| result.as_ref().map_or(usize::MAX, |(id, _)| *id));
+    let mut failed = false;
+    let mut stderr = io::stderr().lock();
+    for result in &results {
+        match result {
+            Ok((id, Ok(output))) => {
+                if let Some(error) = &output.failure {
+                    failed = true;
+                    writeln!(stderr, "ASL job {} failed: {error}", id + 1)?;
                 }
+                stderr.write_all(&output.stderr)?;
+            }
+            Ok((id, Err(error))) => {
+                failed = true;
+                writeln!(stderr, "ASL job {} failed: {error}", id + 1)?;
+            }
+            Err(error) => {
+                failed = true;
+                writeln!(stderr, "ASL worker supervision failed: {error}")?;
             }
         }
     }
     if let Some(code) = signal_code {
         return Ok(ExitCode::from(code));
     }
-    results.sort_unstable_by_key(|(id, _)| *id);
     let mut stdout = io::stdout().lock();
-    for (_, output) in results {
-        stdout.write_all(&output)?;
+    for (_, result) in results.into_iter().flatten() {
+        if let Ok(output) = result
+            && output.failure.is_none()
+        {
+            stdout.write_all(&output.stdout)?;
+        }
     }
     Ok(if failed {
         ExitCode::FAILURE
@@ -166,12 +127,13 @@ fn main() -> ExitCode {
     };
     match tokio::runtime::Builder::new_current_thread()
         .enable_io()
+        .enable_time()
         .build()
         .and_then(|runtime| runtime.block_on(run(request)))
     {
         Ok(status) => status,
         Err(error) => {
-            eprintln!("ASL batch failed: {error}");
+            let _ = writeln!(io::stderr(), "ASL batch failed: {error}");
             ExitCode::from(74)
         }
     }
