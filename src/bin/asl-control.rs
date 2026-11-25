@@ -9,6 +9,10 @@ use std::process::ExitCode;
 #[path = "control/native.rs"]
 mod native;
 
+#[cfg(unix)]
+#[path = "control/framing.rs"]
+mod framing;
+
 const SCHEMA: &str = "1";
 const MAX_OPERANDS: usize = 1_024;
 const MAX_ARGV_BYTES: usize = 65_536;
@@ -122,6 +126,17 @@ fn main() -> ExitCode {
             } else {
                 ExitCode::from(69)
             });
+        }
+        #[cfg(unix)]
+        if let [binding, schema] = args.as_slice()
+            && schema == SCHEMA
+        {
+            match binding.to_str() {
+                Some("session-probe") => return Ok(ExitCode::SUCCESS),
+                Some("read-frame") => return Ok(framing::run(true)),
+                Some("capture") => return Ok(framing::run(false)),
+                _ => {}
+            }
         }
         publish(&run(&args)?)?;
         Ok(ExitCode::SUCCESS)

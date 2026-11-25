@@ -14,3 +14,5 @@ Structural artifact observations establish parsed declarations. Selector `NotPro
 The private native boundary keeps the same seven item-local unsafe overrides and five ABI functions. No resource API exposes native pointers. [Shirudo ABI safety](../pass-07/abi-safety.md) · [Memlock ABI decision](../pass-08/native-resource-abi.md)
 
 The read-only shell registry describes implemented capabilities and feature availability. Its commands perform an inherited-resource observation or offline evaluation in a separate adapter process. None admits an execution request, changes a limit, or calls the production CLI. A nested invocation receives the same inherited OS envelope and establishes no shared budget. [Shell control contract](shell-control.md)
+
+The ASL session counts requests and enforces transport deadlines within one connection. Reset preserves that accounting, the inherited OS envelope and prior evidence. Session discovery grants no permission, and invoking a read-only tool reuses the same Rust validation as a one-shot invocation. [Session authority and lifecycle](session.md)

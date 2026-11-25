@@ -28,6 +28,7 @@ fn source_extension(path: &Path) -> bool {
                     | "py"
                     | "rb"
                     | "pl"
+                    | "jq"
                     | "js"
                     | "mjs"
                     | "cjs"

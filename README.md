@@ -45,6 +45,23 @@ native operation. The adapter uses the qualified library routines in a
 disposable command process. It does not enter production Shirudo CLI startup.
 [Input grammar, statuses and trust assumptions](docs/architecture/shell-control.md)
 
+## Bounded stdio session
+
+Use the same release build and jq 1.7 or later. The session accepts one
+schema-1 ASL request per line. It shares the read-only registry and supports
+capabilities, invoke, reset and shutdown.
+
+```sh
+printf '%s\n' \
+  '{"schema":1,"id":"r1","op":"invoke","tool":"authority observe","args":[]}' \
+  '{"schema":1,"id":"r2","op":"shutdown"}' |
+  shell/asl.sh session
+```
+
+A session grants no authority. It processes requests serially, caps frames
+at 64 KiB, and applies idle, tool and overall deadlines. Reset preserves
+the request count and existing deadline. [Bounds, framing and responses](docs/architecture/session.md)
+
 ## Operator qualification
 
 The separate inherited-limit experiment remains available to operators. Build
@@ -68,4 +85,4 @@ unqualified. [Operator prerequisites](docs/pass-09/provisioning-authority.md)
 
 - [Engineering rules](AGENTS.md)
 - [Validation and path map](docs/architecture/migration.md)
-- [PASS 11 control surface report](docs/pass-11/final-report.md)
+- [PASS 12 session report](docs/pass-12/final-report.md)

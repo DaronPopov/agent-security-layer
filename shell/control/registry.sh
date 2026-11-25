@@ -4,6 +4,7 @@ register_tools() {
     readonly -a asl_tools=(
         'help|local|-'
         'capabilities|local|-'
+        'session|local|-'
         'authority observe|native|-'
         'artifact inspect|native|< ARTIFACT'
         'condition evaluate|native|PREFIX [RELEASE]'
@@ -26,8 +27,9 @@ show_help() {
 show_capabilities() {
     local status=0 backend=missing available=false
     local entry command scope grammar separator=
+    local -a deadline=("$@")
     if asl_is_executable "$asl_backend"; then
-        "${asl_deadline[@]}" "$asl_backend" probe "$asl_schema" </dev/null >/dev/null || status=$?
+        "${deadline[@]}" "$asl_backend" probe "$asl_schema" </dev/null >/dev/null || status=$?
         case $status in
             0) backend=native-shirudo; available=true ;;
             "$asl_unavailable") backend=default ;;
@@ -45,6 +47,25 @@ show_capabilities() {
     printf ']}\n'
 }
 
+registry_tool() {
+    local expected=$1 entry command scope grammar
+    for entry in "${asl_tools[@]}"; do
+        IFS='|' read -r command scope grammar <<< "$entry"
+        if [[ $scope == native && $command == "$expected" ]]; then return 0; fi
+    done
+    return 1
+}
+
+invoke_tool() {
+    local mode=$1 command=$2
+    shift 2
+    asl_is_executable "$asl_backend" || asl_fail "$asl_unavailable" 'Build the ASL adapter before invoking a tool.'
+    if [[ $mode == session ]]; then
+        exec "${asl_session_tool_deadline[@]}" "$asl_backend" "${command%% *}" "${command#* }" "$@"
+    fi
+    exec "${asl_deadline[@]}" "$asl_backend" "${command%% *}" "${command#* }" "$@"
+}
+
 dispatch_request() {
     local first=${1-help} entry command scope grammar
     case $first in -h|--help) first=help ;; esac
@@ -55,16 +76,15 @@ dispatch_request() {
             native)
                 [[ $command == "$first ${1-}" ]] || continue
                 shift
-                asl_is_executable "$asl_backend" || asl_fail "$asl_unavailable" 'Build the ASL adapter before invoking a tool.'
-                exec "${asl_deadline[@]}" \
-                    "$asl_backend" "$first" "${command#* }" "$@"
+                invoke_tool one-shot "$command" "$@"
                 ;;
             local)
                 [[ $command == "$first" ]] || continue
                 (( $# == 0 )) || asl_fail "$asl_usage" 'Command takes no arguments.'
                 case $command in
                     help) show_help ;;
-                    capabilities) show_capabilities ;;
+                    capabilities) show_capabilities "${asl_deadline[@]}" ;;
+                    session) start_session ;;
                 esac
                 return
                 ;;

@@ -6,6 +6,7 @@ The fixed registry backs help, capability discovery and dispatch. Commands take 
 |---|---|
 | `help` | No arguments. No command also shows help. |
 | `capabilities` | No arguments. Lists the four registered tools and their availability. |
+| `session` | No arguments. Starts a bounded ASL stdio session. |
 | `authority observe` | No arguments. Reads inherited memlock soft and hard limits. |
 | `artifact inspect` | No arguments. Exactly one raw artifact on stdin, delimited by EOF, at most 1 MiB. |
 | `condition evaluate` | `PREFIX [RELEASE]`. Each operand is at most 255 bytes. Omitting RELEASE supplies a missing fact. An empty argument supplies an empty fact. |
@@ -22,4 +23,4 @@ The shell uses a trusted installation, fixed adapter release path, system Bash a
 
 Noninteractive Bash may evaluate BASH_ENV before entrypoint code runs. Start under an operator-controlled Bash environment with BASH_ENV unset or trusted. Loader hooks can also run before sanitization. The entrypoint normalizes PATH and locale and removes common loader injection variables from descendants. Binary, dynamic loader and system command provenance remain operator trust inputs. The shell is no sandbox.
 
-Initialization is local validation and fixed invocation setup. A tool hands process ownership to timeout via exec. Qualification retains ownership of its own process group and private workspace and handles interruption. Neither surface owns a session to reset, shared budget accounting or audit history to clear. Shutdown and reset are unexposed. Nested invocations inherit OS limits and cannot replenish or increase authority.
+Initialization is local validation and fixed invocation setup. A tool hands process ownership to timeout via exec. Qualification retains ownership of its own process group and private workspace and handles interruption. The separate stdio binding owns an invocation context and explicitly supports reset and shutdown within that context. Nested invocations inherit OS limits and cannot replenish or increase authority. [Session contract](session.md)
