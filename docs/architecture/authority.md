@@ -12,3 +12,5 @@ Requested values, observations, admitted plans, verified configuration, and comp
 Structural artifact observations establish parsed declarations. Selector `NotProvenDisjoint` establishes absence of a proven exclusion. Neither result licenses an operation. Memlock is the only implemented resource admission mechanism. The empirical evidence qualifies observation and child configuration under an inherited hard limit. Production startup and memory requirements remain open.
 
 The private native boundary keeps the same seven item-local unsafe overrides and five ABI functions. No resource API exposes native pointers. [Shirudo ABI safety](../pass-07/abi-safety.md) · [Memlock ABI decision](../pass-08/native-resource-abi.md)
+
+The read-only shell registry describes implemented capabilities and feature availability. Its commands perform an inherited-resource observation or offline evaluation in a separate adapter process. None admits an execution request, changes a limit, or calls the production CLI. A nested invocation receives the same inherited OS envelope and establishes no shared budget. [Shell control contract](shell-control.md)

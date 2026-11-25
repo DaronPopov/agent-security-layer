@@ -22,13 +22,34 @@ C compiler and `ar`, Linux/glibc headers, and an independent pristine
 `3dced1795c8772836f65e3efbcabd1f52f3de022`. Shirudo is independently maintained
 and licensed upstream. [Shirudo source and license](https://github.com/shirudo-dev/shirudo/tree/3dced1795c8772836f65e3efbcabd1f52f3de022)
 
-## Shell control and qualification
+## Shell control
 
-`shell/asl.sh help` lists the shell surface. The only delegated operation is
-the inherited-limit qualification runner. Production callers use the Rust
-library APIs. Build the qualification driver and helper, then provide trusted
-absolute paths and independently verified digests for the pinned production
-executables.
+The read-only shell surface uses Bash, GNU timeout and the release adapter
+built in this checkout. Build with the native feature for tool availability.
+A default-feature build or absent adapter reports all four tools unavailable.
+
+```sh
+cargo build --locked --release --features native-shirudo --bin asl-control
+shell/asl.sh help
+shell/asl.sh capabilities
+shell/asl.sh authority observe
+shell/asl.sh artifact inspect < docs/pass-03/qualification/structural-java.upatch
+shell/asl.sh condition evaluate '6.8' '6.8.12'
+shell/asl.sh selector compare --arch x86_64 -- --arch aarch64
+```
+
+Machine-readable commands emit a single schema-1 JSON line on success and
+diagnostics on stderr. Supply artifact bytes through stdin. Each invocation
+has a five-second deadline. An observation or comparison never authorizes a
+native operation. The adapter uses the qualified library routines in a
+disposable command process. It does not enter production Shirudo CLI startup.
+[Input grammar, statuses and trust assumptions](docs/architecture/shell-control.md)
+
+## Operator qualification
+
+The separate inherited-limit experiment remains available to operators. Build
+its driver and helper, then provide trusted absolute paths and independently
+verified digests for the pinned production executables.
 
 ```sh
 cargo build --locked --release --features native-shirudo --bin asl-memlock-exec --example qualify_memlock
@@ -47,4 +68,4 @@ unqualified. [Operator prerequisites](docs/pass-09/provisioning-authority.md)
 
 - [Engineering rules](AGENTS.md)
 - [Validation and path map](docs/architecture/migration.md)
-- [PASS 10 consolidation report](docs/pass-10/final-report.md)
+- [PASS 11 control surface report](docs/pass-11/final-report.md)

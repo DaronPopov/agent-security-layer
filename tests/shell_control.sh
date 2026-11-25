@@ -11,7 +11,7 @@ trap 'rm -rf -- "$temp"' EXIT
     trap -p > "$temp/traps.before"
     set +o > "$temp/options.before"
     original=$PWD
-    for module in shell/core/process qualification/{policy,resources,experiments,report,diagnostics}; do
+    for module in shell/core/process shell/control/registry qualification/{policy,resources,experiments,report,diagnostics}; do
         # shellcheck source=/dev/null
         source "$root/$module.sh"
     done > "$temp/source.stdout" 2> "$temp/source.stderr"
@@ -39,9 +39,10 @@ status=0
 # Only the qualification backend is stubbed. Exercise real entrypoints with a
 # relocated repository and record each argument without shell interpretation.
 fixture="$temp/layout with spaces"
-mkdir -p -- "$fixture"/{shell/core,qualification,scripts/qualification}
+mkdir -p -- "$fixture"/{shell/core,shell/control,qualification,scripts/qualification}
 cp -- "$root/shell/asl.sh" "$fixture/shell/"
 cp -- "$root/shell/core/process.sh" "$fixture/shell/core/"
+cp -- "$root/shell/control/registry.sh" "$fixture/shell/control/"
 cp -- "$root/scripts/qualification/run.sh" "$fixture/scripts/qualification/"
 cat > "$fixture/qualification/run.sh" <<'RUNNER'
 #!/usr/bin/env bash
@@ -66,4 +67,40 @@ chmod -x "$fixture/qualification/run.sh"
 status=0
 "$fixture/shell/asl.sh" qualify-memlock "${arguments[@]}" > "$temp/stdout" 2> "$temp/stderr" || status=$?
 [[ $status == 69 && ! -s $temp/stdout && -s $temp/stderr ]]
+# Missing feature backend and a controlled broken/sleeping backend.
+missing=$("$fixture/shell/asl.sh" capabilities)
+[[ $missing == *'"backend":"missing"'* && $missing != *'"available":true'* ]]
+status=0
+"$fixture/shell/asl.sh" authority observe > "$temp/stdout" 2> "$temp/stderr" || status=$?
+[[ $status == 69 && ! -s $temp/stdout && -s $temp/stderr ]]
+mkdir -p -- "$fixture/target/release"
+backend="$fixture/target/release/asl-control"
+cat > "$backend" <<'BACKEND'
+#!/bin/bash
+if [[ $1 == probe ]]; then exit 42; fi
+printf '%s\n' "$$" > "${0%/*}/pid"
+exec /usr/bin/sleep 20
+BACKEND
+chmod +x "$backend"
+status=0
+"$fixture/shell/asl.sh" capabilities > "$temp/stdout" 2> "$temp/stderr" || status=$?
+[[ $status == 70 && ! -s $temp/stdout && -s $temp/stderr ]]
+status=0
+"$fixture/shell/asl.sh" authority observe > "$temp/stdout" 2> "$temp/stderr" || status=$?
+[[ $status == 124 && ! -s $temp/stdout ]]
+pid=$(< "${backend%/*}/pid")
+[[ ! -e /proc/$pid/status ]]
+rm -- "${backend%/*}/pid"
+"$fixture/shell/asl.sh" authority observe > "$temp/stdout" 2> "$temp/stderr" &
+supervisor=$!
+for ((attempt=0; attempt<100; attempt++)); do
+    [[ -s ${backend%/*}/pid ]] && break
+    sleep 0.02
+done
+kill -TERM "$supervisor"
+status=0
+wait "$supervisor" || status=$?
+[[ -s ${backend%/*}/pid ]]
+pid=$(< "${backend%/*}/pid")
+[[ ( $status == 124 || $status == 143 ) && ! -e /proc/$pid/status && ! -s $temp/stdout ]]
 printf 'Shell control regression passed\n'

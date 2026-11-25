@@ -31,6 +31,7 @@ jobs:
           cargo test --locked --all-targets
           cargo test --locked --doc
           cargo build --locked --release
+          bash tests/shell_tools.sh default
           cargo test --locked --test source_loc repository_source_files_within_limit -- --nocapture
           cargo tree --locked --target all
       - name: Validate native Shirudo feature
@@ -39,6 +40,7 @@ jobs:
           cargo test --locked --all-targets --features native-shirudo
           cargo test --locked --doc --features native-shirudo
           cargo build --locked --release --features native-shirudo
+          bash tests/shell_tools.sh native-shirudo
       - name: Validate Bash control
         run: |
           git ls-files -z '*.sh' | while IFS= read -r -d '' file; do
