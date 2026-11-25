@@ -62,6 +62,12 @@ A session grants no authority. It processes requests serially, caps frames
 at 64 KiB, and applies idle, tool and overall deadlines. Reset preserves
 the request count and existing deadline. [Bounds, framing and responses](docs/architecture/session.md)
 
+## Container deployment
+
+The pinned Linux amd64 image exposes the same read-only shell and stdio session.
+A separate operator-only image runs the memory-lock sweep.
+[Build, runtime and authority contract](docs/architecture/container.md)
+
 ## Operator qualification
 
 The separate inherited-limit experiment remains available to operators. Build

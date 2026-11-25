@@ -57,6 +57,7 @@ fn run() -> io::Result<()> {
     }
     let arguments = match class.to_str() {
         Some("version") => &["version"][..],
+        Some("help") => &["help"][..],
         Some("builder") => &["--help"][..],
         Some("known") => &["upatch", "info", "--json", "known.upatch"][..],
         Some("malformed") => &["upatch", "info", "--json", "bad.upatch"][..],

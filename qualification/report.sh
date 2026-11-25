@@ -30,6 +30,8 @@ classify_dispatch() {
             if [[ $code == 0 ]] &&
                 grep -q '^shirudo (' "$directory/stdout" &&
                 grep -Eq '^version-id: [0-9a-f]{64}$' "$directory/stdout"; then dispatch=VersionReported; fi ;;
+        help)
+            if [[ $code == 0 ]] && grep -Fq "usage: shirudo <command>" "$directory/stderr"; then dispatch=OperatorHelpReported; fi ;;
         builder)
             if [[ $code == 0 ]] &&
                 grep -qiE '^usage:[[:space:]]+shirudo build ' "$directory/stdout" "$directory/stderr"; then dispatch=BuilderHelpReported; fi ;;

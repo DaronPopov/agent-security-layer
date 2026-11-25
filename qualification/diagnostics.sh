@@ -4,6 +4,7 @@ diagnose() {
     local -a args
     case $class in
         version) args=(version) ;;
+        help) args=(help) ;;
         builder) target=$builder; args=(--help) ;;
         known) args=(upatch info --json known.upatch) ;;
         malformed) args=(upatch info --json bad.upatch) ;;

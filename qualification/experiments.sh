@@ -66,7 +66,7 @@ run_batch() {
 sweep_budgets() {
     local mib kib class low high mid step
     local -A failed=() passed=()
-    local -a classes=(version builder known malformed)
+    local -a classes=(version help builder known malformed)
     for mib in "${budgets[@]}"; do
         kib=$((mib * 1024))
         if (( kib > ceiling_kib )); then

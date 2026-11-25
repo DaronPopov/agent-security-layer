@@ -66,7 +66,7 @@ fn source_files(root: &Path, directory: &Path, files: &mut Vec<(usize, String)>)
         } else if kind.is_file() && relative != Path::new(".git") {
             let workflow = relative.starts_with(".github")
                 && path.extension().is_some_and(|e| e == "yml" || e == "yaml");
-            let makefile = entry.file_name() == "Makefile";
+            let makefile = matches!(entry.file_name().to_str(), Some("Makefile" | "Dockerfile"));
             if workflow || makefile || source_extension(&path) || path.extension().is_none() {
                 let bytes = fs::read(&path).map_err(|error| {
                     io::Error::new(error.kind(), format!("{}: {error}", relative.display()))

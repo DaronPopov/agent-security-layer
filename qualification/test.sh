@@ -83,7 +83,7 @@ printf '#include <stdio.h>\nint main(void) { for (;;) puts("flood"); }\n' | cc -
 flood_hash=$(sha256sum < "$temp/flood")
 version_hash=$(sha256sum < "$temp/version")
 expect 26 HardLimitInsufficient env TEST_DIAGNOSTICS=false TEST_REPETITIONS=1 MEMLOCK_TEST_BUDGETS_MIB='8 16' "$runner"     "$temp/matrix" "$temp/version" "${version_hash%% *}" "$temp/flood" "${flood_hash%% *}" /usr/lib
-cut -f3 "$temp/matrix/trials.tsv" | diff -u <(printf 'command\nversion\nbuilder\nknown\nmalformed\n') -
+cut -f3 "$temp/matrix/trials.tsv" | diff -u <(printf 'command\nversion\nhelp\nbuilder\nknown\nmalformed\n') -
 grep -q VersionReported "$temp/matrix/trials.tsv"
 grep -q OutputCap "$temp/matrix/trials.tsv"
 grep -q HardLimitInsufficient "$temp/matrix/unavailable.tsv"

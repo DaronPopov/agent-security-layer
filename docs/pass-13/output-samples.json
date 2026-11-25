@@ -1,0 +1,29 @@
+{
+  "budget_kib": 32768,
+  "samples": {
+    "version": {
+      "stdout": "shirudo (3dced17-rc0, \"Social BPF Coding\")\nversion-id: dce1a78ae0f60066c98836fe2c04a5b6aeb9fba8f1c9aec9443147442a11aae1\n",
+      "stderr": ""
+    },
+    "help": {
+      "stdout": [],
+      "stderr": [
+        "usage: shirudo <command> [<args>]"
+      ]
+    },
+    "builder": {
+      "stdout": [],
+      "stderr": [
+        "usage: shirudo build <input.bpf.c|.bpf.o|.jar> [-o <output.upatch>] [options]"
+      ]
+    },
+    "known": {
+      "stdout": "{\"schema\":1,\"path\":\"known.upatch\",\"name\":\"agent\",\"type\":\"load\",\"payload_type\":\"java\",\"version\":1,\"payload_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"loader_insns_len\":0,\"signature_len\":8,\"metadata_len\":0,\"data_len\":336,\"log_buf_sz\":0,\"file_size\":704,\"signed_name\":\"agent\",\"attach_metadata_len\":0,\"jar_len\":8,\"unload_payload_sha256\":null,\"decoders\":[]}\n",
+      "stderr": ""
+    },
+    "malformed": {
+      "stdout": "",
+      "stderr": "upatch info: bad.upatch: Invalid argument\n"
+    }
+  }
+}
