@@ -1,4 +1,6 @@
+# syntax=docker/dockerfile:1.14.0@sha256:321a8dfcd7d7961eba146dbd133fae9c59d16eeaebc73b84e93c6bf36ced0dbb
 # These manifests are the linux/amd64 entries, not floating tags.
+FROM scratch AS packages
 FROM rust:1.100.0-slim-trixie@sha256:6014030547c3168bb80e700b7aaf653fbb92e5ac1e2712c49a1c9ec1beea49d8 AS rust-toolchain
 FROM ubuntu:26.04@sha256:0d5255be560e2d2ddcfbfda88549e9e815ef29e7cd7fc62183d5709e6e2963c6 AS snapshot
 ADD --checksum=sha256:a7e3bf769aec16ba21ca39cba180d6d311dafcbae68346a05f137c5cc26c9ca6 https://snapshot.ubuntu.com/ubuntu/20261125T000000Z/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.26.04.2_all.deb /tmp/ca.deb
@@ -6,17 +8,10 @@ RUN dpkg-deb -x /tmp/ca.deb /tmp/ubuntu-ca \
  && mkdir -p /etc/ssl/certs \
  && cat /tmp/ubuntu-ca/usr/share/ca-certificates/mozilla/*.crt > /etc/ssl/certs/ca-certificates.crt \
  && rm -rf /tmp/ubuntu-ca /tmp/ca.deb
-ARG UBUNTU_ARCHIVE=https://snapshot.ubuntu.com/ubuntu/20261125T000000Z/
-ARG UBUNTU_SECURITY=https://snapshot.ubuntu.com/ubuntu/20261125T000000Z/
-RUN sed -i -e "s#^URIs: .*archive.ubuntu.com.*#URIs: $UBUNTU_ARCHIVE#" \
-    -e "s#^URIs: .*security.ubuntu.com.*#URIs: $UBUNTU_SECURITY#" /etc/apt/sources.list.d/ubuntu.sources
-
 FROM snapshot AS build
-RUN apt-get -o Acquire::https::CAInfo=/etc/ssl/certs/ca-certificates.crt -o Acquire::Check-Valid-Until=false -o Acquire::Retries=0 update --error-on=any \
- && apt-get -o Acquire::https::CAInfo=/etc/ssl/certs/ca-certificates.crt install -y --no-install-recommends binutils ca-certificates clang-21 curl gcc git \
-    libc6-dev libcurl4-openssl-dev libelf-dev libluajit-5.1-dev libssl-dev libtss2-dev \
-    make pkgconf unzip zlib1g-dev \
- && rm -rf /var/lib/apt/lists/*
+RUN --network=none --mount=type=bind,source=container,target=/input \
+    --mount=type=bind,from=packages,source=/build,target=/packages \
+    /bin/bash /input/apt-install.sh /packages /input/build-debs.sha256
 COPY --from=rust-toolchain /usr/local/rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu /opt/rust
 ENV PATH=/opt/rust/bin:/usr/local/bin:/usr/bin:/bin
 RUN ln -s /usr/bin/clang-21 /usr/local/bin/clang
@@ -52,26 +47,34 @@ RUN set -eu; cd /evidence; \
     done
 
 FROM snapshot AS shipping
-RUN apt-get -o Acquire::https::CAInfo=/etc/ssl/certs/ca-certificates.crt -o Acquire::Check-Valid-Until=false -o Acquire::Retries=0 update --error-on=any \
- && apt-get -o Acquire::https::CAInfo=/etc/ssl/certs/ca-certificates.crt install -y --no-install-recommends bash coreutils jq libcurl4t64 libelf1t64 libgcc-s1 \
-    libluajit-5.1-2 libssl3t64 libtss2-esys-3.0.2-0t64 libtss2-tctildr0t64 zlib1g \
- && rm -rf /var/lib/apt/lists/*
+ARG SOURCE_DATE_EPOCH=1795522510
+RUN --network=none --mount=type=bind,source=container,target=/input \
+    --mount=type=bind,from=packages,source=/runtime,target=/packages \
+    /bin/bash /input/apt-install.sh /packages /input/runtime-debs.sha256 \
+ && rm -f /var/log/apt/history.log /var/log/apt/term.log /var/log/dpkg.log \
+    /var/cache/ldconfig/aux-cache \
+ && truncate -s 0 /etc/machine-id \
+ && days=$((SOURCE_DATE_EPOCH / 86400)) \
+ && sed -Ei "s/^((systemd-network|tss):[!*]+:)[0-9]+:/\\1$days:/" /etc/shadow /etc/shadow-
 WORKDIR /opt/asl
 COPY shell/ shell/
 COPY --from=build /build/target/release/asl-control /build/target/release/asl-memlock-exec target/release/
 COPY --from=build /build/foreign-repos/shirudo/shirudo /build/foreign-repos/shirudo/tools/shirudo-build/shirudo-build bin/
 COPY --from=build /build/foreign-repos/shirudo/LICENSE /build/foreign-repos/shirudo/AUTHORS.md /usr/share/doc/shirudo/
 COPY --from=build /evidence/ /usr/share/asl/
-RUN set -eu; dir=/usr/share/asl; \
+RUN --mount=type=bind,source=container,target=/input \
+    set -eu; . /input/loader-evidence.sh; dir=/usr/share/asl; \
+    (cd /input; sha256sum build-debs.sha256 runtime-debs.sha256) > "$dir/package-inputs.sha256"; \
     printf 'asl:x:10001:10001:ASL:/tmp:/usr/sbin/nologin\n' >> /etc/passwd; \
     printf 'asl:x:10001:\n' >> /etc/group; \
     dpkg-query -W > "$dir/runtime-packages.tsv"; \
     (cd "$dir"; echo 'acfaa8996354d3268d3f0f4be01fab7982a71669a17f443c8c92e04c56862db5  runtime-packages.tsv' | sha256sum -c -); \
     sha256sum bin/* target/release/* > "$dir/executables.sha256"; \
     for file in bin/* target/release/*; do \
-        ldd "$file" > "$dir/${file##*/}.ldd"; \
-        if grep -q 'not found' "$dir/${file##*/}.ldd"; then exit 1; fi; \
+        ldd "$file" > /tmp/asl-ldd; \
+        canonical_ldd /tmp/asl-ldd > "$dir/${file##*/}.ldd"; \
     done; \
+    rm /tmp/asl-ldd; \
     awk '$3 ~ /^\// {print $3} $1 ~ /^\// {print $1}' "$dir/"*.ldd | sort -u > "$dir/loader-paths"; \
     xargs -r sha256sum < "$dir/loader-paths" > "$dir/loader.sha256"
 USER 10001:10001

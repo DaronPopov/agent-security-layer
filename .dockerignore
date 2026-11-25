@@ -21,3 +21,7 @@
 !container/Dockerfile
 !container/qualify.sh
 qualification/test.sh
+!container/apt-install.sh
+!container/loader-evidence.sh
+!container/build-debs.sha256
+!container/runtime-debs.sha256

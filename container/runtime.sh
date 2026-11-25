@@ -11,3 +11,7 @@ asl_container_flags() {
         --ulimit "memlock=8388608:$hard"
     )
 }
+
+asl_image_reference() {
+    [[ $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9._/:@-]{0,255}$ ]]
+}
