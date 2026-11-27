@@ -1,0 +1,32 @@
+{
+  "8": {
+    "archive_sha256": "036f0bb77ac0c58bb5db3b5c2f4eba5a3ff58b124ac073e34dfc5f27df040e2d",
+    "runner_exit": 26,
+    "coarse_trial_count": 50,
+    "coarse_confirmed_dispatch_count": 0,
+    "coarse_lock_failure_count": 50,
+    "all_brackets": [
+      "command\tall_lock_fail_kib\tall_dispatch_kib",
+      "version\t8192\t0",
+      "help\t8192\t0",
+      "builder\t8192\t0",
+      "known\t8192\t0",
+      "malformed\t8192\t0"
+    ]
+  },
+  "32": {
+    "archive_sha256": "19de764a4c052fe09a2f2a6561ff651f83d1e38180e2b75e776f8d668559b2e2",
+    "runner_exit": 0,
+    "coarse_trial_count": 50,
+    "coarse_confirmed_dispatch_count": 50,
+    "coarse_lock_failure_count": 0,
+    "all_brackets": [
+      "command\tall_lock_fail_kib\tall_dispatch_kib",
+      "version\t28956\t28960",
+      "help\t28956\t28960",
+      "builder\t25376\t25380",
+      "known\t28956\t28960",
+      "malformed\t28956\t28960"
+    ]
+  }
+}

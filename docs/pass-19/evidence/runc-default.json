@@ -1,0 +1,38 @@
+{
+  "source_sha256": "66f40bd6d8c587bd776ff450e27cd2abc0d1b9fbc38aa34714914d7244802e18",
+  "cgroupsPath": null,
+  "namespaces": [
+    {
+      "type": "pid"
+    },
+    {
+      "type": "network"
+    },
+    {
+      "type": "ipc"
+    },
+    {
+      "type": "uts"
+    },
+    {
+      "type": "mount"
+    },
+    {
+      "type": "cgroup"
+    }
+  ],
+  "seccomp_configured": false,
+  "apparmor_profile": null,
+  "cgroup_mount": {
+    "destination": "/sys/fs/cgroup",
+    "type": "cgroup",
+    "source": "cgroup",
+    "options": [
+      "nosuid",
+      "noexec",
+      "nodev",
+      "relatime",
+      "ro"
+    ]
+  }
+}

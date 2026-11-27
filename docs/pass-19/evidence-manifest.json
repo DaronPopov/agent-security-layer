@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "verdict": "partially-qualified",
+  "start_commit": "4e4575746ef25be77685897f7d8c97a067d6a016",
+  "implementation_commit": "66d019a5bd16b57915668015fdfc090035edd6dd",
+  "evidence_sha256": {
+    "docs/pass-19/evidence/asl-only.jsonl": "b853e454fc9f561be98c1338521b35af5026e21e470033e5e26c226daae6a3fa",
+    "docs/pass-19/evidence/coexistence-summary.json": "f312e1414bf5d5d5b61a383b20a152cbc83a0495fa323cced922137626d99454",
+    "docs/pass-19/evidence/coexistence.jsonl": "96d36fc794e91331b8db8ec766a452d28575e240554955889483646b5636b4ae",
+    "docs/pass-19/evidence/gate-logs.json": "bb8c37803c6fc098919f12b12a93a59906883b8ef17638686b2e91c72897ffc9",
+    "docs/pass-19/evidence/image-archive-verification.jsonl": "a51fe8dbf0a437f0bf8bc1e35e868d2385c45ec74563fad8193e3501e75b5ba1",
+    "docs/pass-19/evidence/memlock-regression.json": "bafc337c78f99ca353c13157460a58e464b73df2e0c0d0ca50cb0e41a2ba7ae1",
+    "docs/pass-19/evidence/runc-default.json": "324c74ae668cfbfd4c8acc357d735961e06c9fcb00a554b6737df8625f179114",
+    "docs/pass-19/evidence/runc-rootless.json": "0ecd4d72ad7d912a142c696adbab117fc5fe2f7a15abe0c942d6b74a3eccab36",
+    "docs/pass-19/provisioning-spec.json": "63be46c2b428b740b972f1289e655319d7797637f93e85514d17b0725c71bd98",
+    "docs/pass-18/production-identity.json": "39ba2bc20ef39357b7e110c3663a65268ecfc77159a76f85d83ea6cd5b2e24f1",
+    "docs/pass-18/qualification-identity.json": "3122e991fa235245c242d7f5ad411783ccb34abb1b8462322e1d8b7af88de341",
+    "tests/coexistence/asl.py": "ccfedd5cdbeb40f7e61f1185928efa99f8e716038534fd024258f134e677b258",
+    "tests/coexistence/run.py": "986db6522c6763e8a8a294645eb232615a6226e3c3bb88c4d9a481ab6d5828c5",
+    "tests/coexistence/summarize.py": "86b4ef2f59fda6dfa79242e6b6a591698d4bedaef4875d52df09047c94946219",
+    "tests/coexistence/workload.py": "bdb35771d46d89146da09974f4cd4f40f6f784d2a9c4e2f216483823ed952aa7"
+  },
+  "outcomes": {
+    "stock_confinement": "satisfied",
+    "stock_delegation_rejection": "satisfied",
+    "successful_shipping_delegation": "unavailable",
+    "dedicated_runtime_acceptance": "unresolved",
+    "protected_correctness_and_scope_preservation": "satisfied",
+    "synthetic_interference_thresholds": "satisfied",
+    "stock_wrapper_exact_ownership": "satisfied",
+    "host_scope_local_oom_coexistence": "satisfied",
+    "serial_cli_memlock_32_mib": "satisfied",
+    "parallel_cli_memlock": "unresolved",
+    "live_mutation": "unqualified",
+    "retained_canonical_images_verified": "satisfied"
+  }
+}

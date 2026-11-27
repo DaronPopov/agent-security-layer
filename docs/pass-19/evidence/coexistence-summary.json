@@ -1,0 +1,1630 @@
+{
+  "protected": {
+    "baseline": {
+      "cpu": {
+        "median_actions_per_sec": 4102.914985391664,
+        "median_latency_ms": 0.244305,
+        "p95_latency_ms": 0.256865,
+        "p99_latency_ms": 0.272081,
+        "miss_rate": 0.0,
+        "actions": 51367,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12005608,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 452,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 210,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 32
+        },
+        "acceptance": {
+          "throughput_fraction": 1.0,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 13838.294120886847,
+        "median_latency_ms": 0.071892,
+        "p95_latency_ms": 0.082646,
+        "p99_latency_ms": 0.092405,
+        "miss_rate": 0.0,
+        "actions": 166158,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12014943,
+        "cpu_throttled_usec": 1983,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 763,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34435072,
+        "faults_and_switches": {
+          "minor_faults": 635,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 47
+        },
+        "acceptance": {
+          "throughput_fraction": 1.0,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2954.458763880418,
+        "median_latency_ms": 0.340298,
+        "p95_latency_ms": 0.353063,
+        "p99_latency_ms": 0.3637,
+        "miss_rate": 0.0,
+        "actions": 36886,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12003238,
+        "cpu_throttled_usec": 1159,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 835,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 7077888,
+        "faults_and_switches": {
+          "minor_faults": 140,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 55
+        },
+        "acceptance": {
+          "throughput_fraction": 1.0,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 205520.36743541263,
+        "median_latency_ms": 0.004612,
+        "p95_latency_ms": 0.004909,
+        "p99_latency_ms": 0.005323,
+        "miss_rate": 0.0,
+        "actions": 2556584,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12248371,
+        "cpu_throttled_usec": 5295,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1028,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 45793280,
+        "faults_and_switches": {
+          "minor_faults": 11395,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 68
+        },
+        "acceptance": {
+          "throughput_fraction": 1.0,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 3154.2767790212847,
+        "median_latency_ms": 0.31899,
+        "p95_latency_ms": 0.344343,
+        "p99_latency_ms": 0.355996,
+        "miss_rate": 0.0,
+        "actions": 38738,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12000094,
+        "cpu_throttled_usec": 1812,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1824,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7692288,
+        "faults_and_switches": {
+          "minor_faults": 8677730,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 54
+        },
+        "acceptance": {
+          "throughput_fraction": 1.0,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "idle": {
+      "cpu": {
+        "median_actions_per_sec": 4086.2104250520333,
+        "median_latency_ms": 0.24468,
+        "p95_latency_ms": 0.260407,
+        "p99_latency_ms": 0.288721,
+        "miss_rate": 0.0,
+        "actions": 51881,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12006120,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 578,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7094272,
+        "faults_and_switches": {
+          "minor_faults": 49,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 75
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9959286116336539,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 13954.993232043285,
+        "median_latency_ms": 0.071319,
+        "p95_latency_ms": 0.074862,
+        "p99_latency_ms": 0.077583,
+        "miss_rate": 0.0,
+        "actions": 171088,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12021029,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 582,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34435072,
+        "faults_and_switches": {
+          "minor_faults": 215,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 49
+        },
+        "acceptance": {
+          "throughput_fraction": 1.0084330561366157,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2944.660937257622,
+        "median_latency_ms": 0.34169,
+        "p95_latency_ms": 0.354924,
+        "p99_latency_ms": 0.363448,
+        "miss_rate": 0.0,
+        "actions": 37297,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12002218,
+        "cpu_throttled_usec": 2390,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 621,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 7069696,
+        "faults_and_switches": {
+          "minor_faults": 23,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 46
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9966837152230458,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 205176.62422445707,
+        "median_latency_ms": 0.004617,
+        "p95_latency_ms": 0.00493,
+        "p99_latency_ms": 0.006255,
+        "miss_rate": 0.0,
+        "actions": 2612467,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12254416,
+        "cpu_throttled_usec": 3329,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2489,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 52985856,
+        "faults_and_switches": {
+          "minor_faults": 4399,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 43
+        },
+        "acceptance": {
+          "throughput_fraction": 0.998327449414163,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 3147.1869248664484,
+        "median_latency_ms": 0.319665,
+        "p95_latency_ms": 0.327188,
+        "p99_latency_ms": 0.332179,
+        "miss_rate": 0.0,
+        "actions": 39354,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12004962,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 437,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7467008,
+        "faults_and_switches": {
+          "minor_faults": 8815335,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 67
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9977523043627655,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "sequential": {
+      "cpu": {
+        "median_actions_per_sec": 3755.581788121286,
+        "median_latency_ms": 0.265556,
+        "p95_latency_ms": 0.288167,
+        "p99_latency_ms": 0.321664,
+        "miss_rate": 0.0,
+        "actions": 48473,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12001032,
+        "cpu_throttled_usec": 3960,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 3623,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 8,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 76
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9153447735312454,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 12550.112514896224,
+        "median_latency_ms": 0.078509,
+        "p95_latency_ms": 0.087789,
+        "p99_latency_ms": 0.101633,
+        "miss_rate": 0.0,
+        "actions": 157626,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12018712,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 709,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34164736,
+        "faults_and_switches": {
+          "minor_faults": 1,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 68
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9069118205800883,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2687.976402927153,
+        "median_latency_ms": 0.374579,
+        "p95_latency_ms": 0.394225,
+        "p99_latency_ms": 0.447138,
+        "miss_rate": 0.0,
+        "actions": 34659,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 11999255,
+        "cpu_throttled_usec": 4704,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 3240,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 7258112,
+        "faults_and_switches": {
+          "minor_faults": 2,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 68
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9098033236370968,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 187415.50506706213,
+        "median_latency_ms": 0.005018,
+        "p95_latency_ms": 0.005455,
+        "p99_latency_ms": 0.009265,
+        "miss_rate": 0.0,
+        "actions": 2411307,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12243682,
+        "cpu_throttled_usec": 4165,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2577,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 47120384,
+        "faults_and_switches": {
+          "minor_faults": 1469,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 77
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9119072109773247,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 2863.662994759062,
+        "median_latency_ms": 0.350266,
+        "p95_latency_ms": 0.368894,
+        "p99_latency_ms": 0.423345,
+        "miss_rate": 0.0,
+        "actions": 36479,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12003293,
+        "cpu_throttled_usec": 2029,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1130,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7888896,
+        "faults_and_switches": {
+          "minor_faults": 8171242,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 69
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9078667458115723,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "2": {
+      "cpu": {
+        "median_actions_per_sec": 3655.541399006344,
+        "median_latency_ms": 0.272778,
+        "p95_latency_ms": 0.299795,
+        "p99_latency_ms": 0.380586,
+        "miss_rate": 0.0,
+        "actions": 45118,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 11998323,
+        "cpu_throttled_usec": 5918,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1049,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 2,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 112
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8909620140855504,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 12226.198003276662,
+        "median_latency_ms": 0.080439,
+        "p95_latency_ms": 0.091566,
+        "p99_latency_ms": 0.108081,
+        "miss_rate": 0.0,
+        "actions": 149523,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12012601,
+        "cpu_throttled_usec": 4409,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 3045,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34168832,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 82
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8835047077676312,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2623.537886510619,
+        "median_latency_ms": 0.383138,
+        "p95_latency_ms": 0.407605,
+        "p99_latency_ms": 0.518037,
+        "miss_rate": 0.0,
+        "actions": 32068,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 11997871,
+        "cpu_throttled_usec": 2967,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1562,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 6815744,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 81
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8879927242798394,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 182279.2735614265,
+        "median_latency_ms": 0.005143,
+        "p95_latency_ms": 0.005652,
+        "p99_latency_ms": 0.010085,
+        "miss_rate": 0.0,
+        "actions": 2248129,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12236791,
+        "cpu_throttled_usec": 2479,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2015,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 43339776,
+        "faults_and_switches": {
+          "minor_faults": 344,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 68
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8869158606322075,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 2772.335214474103,
+        "median_latency_ms": 0.361351,
+        "p95_latency_ms": 0.38846,
+        "p99_latency_ms": 0.466308,
+        "miss_rate": 0.0,
+        "actions": 33820,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12003142,
+        "cpu_throttled_usec": 149,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 661,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7557120,
+        "faults_and_switches": {
+          "minor_faults": 7575680,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 67
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8789131102611447,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "4": {
+      "cpu": {
+        "median_actions_per_sec": 3505.173249321901,
+        "median_latency_ms": 0.27544,
+        "p95_latency_ms": 0.368217,
+        "p99_latency_ms": 0.505491,
+        "miss_rate": 0.0,
+        "actions": 41661,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 11999404,
+        "cpu_throttled_usec": 4912,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2544,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 80
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8543129121129711,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 11826.515437269103,
+        "median_latency_ms": 0.081486,
+        "p95_latency_ms": 0.106386,
+        "p99_latency_ms": 0.118533,
+        "miss_rate": 0.0,
+        "actions": 142432,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12012123,
+        "cpu_throttled_usec": 2408,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1567,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34172928,
+        "faults_and_switches": {
+          "minor_faults": 1,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 65
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8546223496882276,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2529.3182934909128,
+        "median_latency_ms": 0.387155,
+        "p95_latency_ms": 0.477358,
+        "p99_latency_ms": 0.711518,
+        "miss_rate": 0.0,
+        "actions": 30067,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12000610,
+        "cpu_throttled_usec": 2315,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2708,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 6815744,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 67
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8561020801552427,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 175060.50236095302,
+        "median_latency_ms": 0.005184,
+        "p95_latency_ms": 0.008407,
+        "p99_latency_ms": 0.011777,
+        "miss_rate": 0.0,
+        "actions": 2088204,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12217986,
+        "cpu_throttled_usec": 7794,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2562,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 42323968,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 105
+        },
+        "acceptance": {
+          "throughput_fraction": 0.85179150147232,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 2645.2914689117124,
+        "median_latency_ms": 0.369621,
+        "p95_latency_ms": 0.488066,
+        "p99_latency_ms": 0.548887,
+        "miss_rate": 0.0,
+        "actions": 31814,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12002736,
+        "cpu_throttled_usec": 38,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 468,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7430144,
+        "faults_and_switches": {
+          "minor_faults": 7126336,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 71
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8386364463972305,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "8": {
+      "cpu": {
+        "median_actions_per_sec": 3496.4104857728457,
+        "median_latency_ms": 0.271356,
+        "p95_latency_ms": 0.446975,
+        "p99_latency_ms": 0.505538,
+        "miss_rate": 0.0,
+        "actions": 41662,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 11997863,
+        "cpu_throttled_usec": 2009,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2516,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 75
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8521771711628772,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 11894.7210779857,
+        "median_latency_ms": 0.079662,
+        "p95_latency_ms": 0.110712,
+        "p99_latency_ms": 0.125555,
+        "miss_rate": 0.0,
+        "actions": 142418,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12014687,
+        "cpu_throttled_usec": 947,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1741,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34172928,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 98
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8595511104242529,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2469.4118271812986,
+        "median_latency_ms": 0.382017,
+        "p95_latency_ms": 0.628417,
+        "p99_latency_ms": 0.737522,
+        "miss_rate": 0.0,
+        "actions": 29678,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12000065,
+        "cpu_throttled_usec": 2078,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1377,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 6815744,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 82
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8358254504584611,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 170099.3943088125,
+        "median_latency_ms": 0.00512,
+        "p95_latency_ms": 0.010494,
+        "p99_latency_ms": 0.012126,
+        "miss_rate": 0.0,
+        "actions": 2050224,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12221024,
+        "cpu_throttled_usec": 1704,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1136,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 42061824,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 71
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8276522489298701,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 2676.1560321332436,
+        "median_latency_ms": 0.360968,
+        "p95_latency_ms": 0.516056,
+        "p99_latency_ms": 0.547177,
+        "miss_rate": 0.0,
+        "actions": 31884,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12002440,
+        "cpu_throttled_usec": 424,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 815,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7557120,
+        "faults_and_switches": {
+          "minor_faults": 7142016,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 90
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8484214352817848,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "mixed": {
+      "cpu": {
+        "median_actions_per_sec": 3531.8285249095084,
+        "median_latency_ms": 0.274878,
+        "p95_latency_ms": 0.355175,
+        "p99_latency_ms": 0.499759,
+        "miss_rate": 0.0,
+        "actions": 42348,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12001619,
+        "cpu_throttled_usec": 2057,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2321,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 89
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8608095798924676,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 11914.34340578767,
+        "median_latency_ms": 0.081665,
+        "p95_latency_ms": 0.104222,
+        "p99_latency_ms": 0.11471,
+        "miss_rate": 0.0,
+        "actions": 143011,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12014972,
+        "cpu_throttled_usec": 1902,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1398,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34172928,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 80
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8609690834511705,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2514.3729522087697,
+        "median_latency_ms": 0.387477,
+        "p95_latency_ms": 0.487116,
+        "p99_latency_ms": 0.723715,
+        "miss_rate": 0.0,
+        "actions": 30113,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12002749,
+        "cpu_throttled_usec": 573,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1202,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 6553600,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 29
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8510435085261997,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 173320.40011224782,
+        "median_latency_ms": 0.005187,
+        "p95_latency_ms": 0.009205,
+        "p99_latency_ms": 0.011844,
+        "miss_rate": 0.0,
+        "actions": 2093974,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12216334,
+        "cpu_throttled_usec": 4126,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 5245,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 42061824,
+        "faults_and_switches": {
+          "minor_faults": 29,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 107
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8433246897863588,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 2688.196324783983,
+        "median_latency_ms": 0.366157,
+        "p95_latency_ms": 0.437731,
+        "p99_latency_ms": 0.540719,
+        "miss_rate": 0.0,
+        "actions": 32294,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 11999748,
+        "cpu_throttled_usec": 110,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1103,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7970816,
+        "faults_and_switches": {
+          "minor_faults": 7233856,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 122
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8522385678589949,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "oom": {
+      "cpu": {
+        "median_actions_per_sec": 4085.1809645268804,
+        "median_latency_ms": 0.244983,
+        "p95_latency_ms": 0.258455,
+        "p99_latency_ms": 0.272218,
+        "miss_rate": 0.0,
+        "actions": 49033,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12005707,
+        "cpu_throttled_usec": 297,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 687,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 6,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 56
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9956777020903612,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 13533.707691661662,
+        "median_latency_ms": 0.072002,
+        "p95_latency_ms": 0.081759,
+        "p99_latency_ms": 0.092896,
+        "miss_rate": 0.0,
+        "actions": 163376,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12020527,
+        "cpu_throttled_usec": 544,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1251,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 33910784,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 39
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9779895970872987,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2913.610778207782,
+        "median_latency_ms": 0.342721,
+        "p95_latency_ms": 0.359047,
+        "p99_latency_ms": 0.36651,
+        "miss_rate": 0.0,
+        "actions": 35033,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12003978,
+        "cpu_throttled_usec": 613,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 714,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 6815744,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 43
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9861741222548033,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 205006.29547619977,
+        "median_latency_ms": 0.00462,
+        "p95_latency_ms": 0.004957,
+        "p99_latency_ms": 0.006379,
+        "miss_rate": 0.0,
+        "actions": 2464942,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12249392,
+        "cpu_throttled_usec": 1583,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2299,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 43925504,
+        "faults_and_switches": {
+          "minor_faults": 1896,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 48
+        },
+        "acceptance": {
+          "throughput_fraction": 0.99749868119823,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 3077.79306073632,
+        "median_latency_ms": 0.323596,
+        "p95_latency_ms": 0.344714,
+        "p99_latency_ms": 0.355898,
+        "miss_rate": 0.0,
+        "actions": 36954,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12005077,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 495,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7090176,
+        "faults_and_switches": {
+          "minor_faults": 8277750,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 54
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9757523756971332,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "cancel": {
+      "cpu": {
+        "median_actions_per_sec": 3680.857189321996,
+        "median_latency_ms": 0.271593,
+        "p95_latency_ms": 0.29678,
+        "p99_latency_ms": 0.348488,
+        "miss_rate": 0.0,
+        "actions": 44135,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12002446,
+        "cpu_throttled_usec": 1074,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1536,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 6987776,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 77
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8971322102523704,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 12178.556905723302,
+        "median_latency_ms": 0.08007,
+        "p95_latency_ms": 0.094502,
+        "p99_latency_ms": 0.110134,
+        "miss_rate": 0.0,
+        "actions": 146261,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12017525,
+        "cpu_throttled_usec": 947,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1322,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34172928,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 65
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8800620075954002,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2618.890174221654,
+        "median_latency_ms": 0.382155,
+        "p95_latency_ms": 0.409619,
+        "p99_latency_ms": 0.5015,
+        "miss_rate": 0.0,
+        "actions": 31381,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 11999418,
+        "cpu_throttled_usec": 1739,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2074,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 6553600,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 108
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8864196062706171,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 182440.77004382177,
+        "median_latency_ms": 0.005133,
+        "p95_latency_ms": 0.005595,
+        "p99_latency_ms": 0.009687,
+        "miss_rate": 0.0,
+        "actions": 2203165,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12229632,
+        "cpu_throttled_usec": 1649,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 2124,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 44400640,
+        "faults_and_switches": {
+          "minor_faults": 355,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 70
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8877016537115529,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 2757.100788462429,
+        "median_latency_ms": 0.361654,
+        "p95_latency_ms": 0.398642,
+        "p99_latency_ms": 0.47362,
+        "miss_rate": 0.0,
+        "actions": 33087,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12002829,
+        "cpu_throttled_usec": 561,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 611,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7569408,
+        "faults_and_switches": {
+          "minor_faults": 7411434,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 113
+        },
+        "acceptance": {
+          "throughput_fraction": 0.8740833419564112,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "collision": {
+      "cpu": {
+        "median_actions_per_sec": 4022.184109585463,
+        "median_latency_ms": 0.245753,
+        "p95_latency_ms": 0.270605,
+        "p99_latency_ms": 0.29198,
+        "miss_rate": 0.0,
+        "actions": 48316,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12005380,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 579,
+        "memory_peak_bytes": 7094272,
+        "memory_current_max_sample_bytes": 7000064,
+        "faults_and_switches": {
+          "minor_faults": 6,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 74
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9803235319050866,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 13477.695082897477,
+        "median_latency_ms": 0.072331,
+        "p95_latency_ms": 0.082875,
+        "p99_latency_ms": 0.095147,
+        "miss_rate": 0.0,
+        "actions": 161976,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12018796,
+        "cpu_throttled_usec": 465,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 655,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 33910784,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 72
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9739419443726738,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2880.31473939424,
+        "median_latency_ms": 0.34435,
+        "p95_latency_ms": 0.375378,
+        "p99_latency_ms": 0.408955,
+        "miss_rate": 0.0,
+        "actions": 34507,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12002829,
+        "cpu_throttled_usec": 1190,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 522,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 6815744,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 55
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9749043630621548,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 202705.71905097642,
+        "median_latency_ms": 0.004629,
+        "p95_latency_ms": 0.005133,
+        "p99_latency_ms": 0.007268,
+        "miss_rate": 0.0,
+        "actions": 2438246,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12249139,
+        "cpu_throttled_usec": 624,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 421,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 43884544,
+        "faults_and_switches": {
+          "minor_faults": 443,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 60
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9863047715437705,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 3026.7507044762265,
+        "median_latency_ms": 0.325318,
+        "p95_latency_ms": 0.358985,
+        "p99_latency_ms": 0.405549,
+        "miss_rate": 0.0,
+        "actions": 36425,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12003441,
+        "cpu_throttled_usec": 899,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1323,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7143424,
+        "faults_and_switches": {
+          "minor_faults": 8159254,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 57
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9595704234348682,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "recovery": {
+      "cpu": {
+        "median_actions_per_sec": 4083.556167273303,
+        "median_latency_ms": 0.245594,
+        "p95_latency_ms": 0.261434,
+        "p99_latency_ms": 0.272113,
+        "miss_rate": 0.0,
+        "actions": 48198,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12004619,
+        "cpu_throttled_usec": 913,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1617,
+        "memory_peak_bytes": 7254016,
+        "memory_current_max_sample_bytes": 7254016,
+        "faults_and_switches": {
+          "minor_faults": 6,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 53
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9952816916296614,
+          "p99_ceiling_ms": 3.272081,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "resident": {
+        "median_actions_per_sec": 13622.23532204144,
+        "median_latency_ms": 0.07229,
+        "p95_latency_ms": 0.081624,
+        "p99_latency_ms": 0.092196,
+        "miss_rate": 0.0,
+        "actions": 163223,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12020896,
+        "cpu_throttled_usec": 0,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 890,
+        "memory_peak_bytes": 34435072,
+        "memory_current_max_sample_bytes": 34172928,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 32
+        },
+        "acceptance": {
+          "throughput_fraction": 0.984386890684792,
+          "p99_ceiling_ms": 3.092405,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "numerical": {
+        "median_actions_per_sec": 2927.598104499946,
+        "median_latency_ms": 0.343779,
+        "p95_latency_ms": 0.35755,
+        "p99_latency_ms": 0.365494,
+        "miss_rate": 0.0,
+        "actions": 34744,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12004028,
+        "cpu_throttled_usec": 548,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1027,
+        "memory_peak_bytes": 7258112,
+        "memory_current_max_sample_bytes": 7077888,
+        "faults_and_switches": {
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 42
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9909084331421866,
+          "p99_ceiling_ms": 3.3637,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "state": {
+        "median_actions_per_sec": 204088.42913648277,
+        "median_latency_ms": 0.004615,
+        "p95_latency_ms": 0.004938,
+        "p99_latency_ms": 0.005713,
+        "miss_rate": 0.0,
+        "actions": 2435817,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12247910,
+        "cpu_throttled_usec": 827,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 1423,
+        "memory_peak_bytes": 53043200,
+        "memory_current_max_sample_bytes": 44449792,
+        "faults_and_switches": {
+          "minor_faults": 730,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 57
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9930326209669712,
+          "p99_ceiling_ms": 3.005323,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      },
+      "allocation": {
+        "median_actions_per_sec": 3069.6161800826294,
+        "median_latency_ms": 0.325334,
+        "p95_latency_ms": 0.346919,
+        "p99_latency_ms": 0.358333,
+        "miss_rate": 0.0,
+        "actions": 36750,
+        "deadline_misses": 0,
+        "cpu_usage_usec": 12004456,
+        "cpu_throttled_usec": 5,
+        "memory_psi_some_usec": 0,
+        "cpu_psi_some_usec": 820,
+        "memory_peak_bytes": 8777728,
+        "memory_current_max_sample_bytes": 7254016,
+        "faults_and_switches": {
+          "minor_faults": 8232000,
+          "major_faults": 0,
+          "voluntary_switches": 3,
+          "involuntary_switches": 17
+        },
+        "acceptance": {
+          "throughput_fraction": 0.9731600601755297,
+          "p99_ceiling_ms": 3.355996,
+          "miss_rate_increase": 0.0,
+          "passed": true
+        }
+      }
+    }
+  },
+  "asl_with_protected": {
+    "baseline": {},
+    "idle": {},
+    "sequential": {
+      "invocations": 90,
+      "good_jobs": 1080,
+      "jobs_per_second_while_invoking": 96.553122646407,
+      "median_ms": 132.73520200000002,
+      "p95_ms": 137.473808,
+      "p99_ms": 139.257546,
+      "max_ms": 139.257546,
+      "max_cgroup_bytes": 12140544
+    },
+    "2": {
+      "invocations": 111,
+      "good_jobs": 1332,
+      "jobs_per_second_while_invoking": 117.9177475115185,
+      "median_ms": 104.993357,
+      "p95_ms": 108.793845,
+      "p99_ms": 110.807888,
+      "max_ms": 111.720445,
+      "max_cgroup_bytes": 14835712
+    },
+    "4": {
+      "invocations": 130,
+      "good_jobs": 1560,
+      "jobs_per_second_while_invoking": 138.41032635004535,
+      "median_ms": 86.681005,
+      "p95_ms": 93.84615,
+      "p99_ms": 95.519938,
+      "max_ms": 96.130429,
+      "max_cgroup_bytes": 18489344
+    },
+    "8": {
+      "invocations": 123,
+      "good_jobs": 1476,
+      "jobs_per_second_while_invoking": 132.0999804695012,
+      "median_ms": 96.855508,
+      "p95_ms": 99.73782,
+      "p99_ms": 100.868494,
+      "max_ms": 100.973501,
+      "max_cgroup_bytes": 24891392
+    },
+    "mixed": {
+      "invocations": 131,
+      "good_jobs": 1441,
+      "jobs_per_second_while_invoking": 128.53378620783064,
+      "median_ms": 84.612023,
+      "p95_ms": 93.164264,
+      "p99_ms": 93.883935,
+      "max_ms": 94.363688,
+      "max_cgroup_bytes": 16904192
+    },
+    "oom": {},
+    "cancel": {
+      "invocations": 129,
+      "good_jobs": 0,
+      "jobs_per_second_while_invoking": 0.0,
+      "median_ms": 87.001637,
+      "p95_ms": 90.416074,
+      "p99_ms": 91.992756,
+      "max_ms": 92.159159,
+      "max_cgroup_bytes": 16482304
+    },
+    "collision": {},
+    "recovery": {}
+  },
+  "asl_standalone": {
+    "sequential": {
+      "invocations": 110,
+      "good_jobs": 1320,
+      "jobs_per_second_while_invoking": 117.41523880148856,
+      "median_ms": 100.660218,
+      "p95_ms": 109.250746,
+      "p99_ms": 111.622045,
+      "max_ms": 116.783225,
+      "max_cgroup_bytes": 13463552
+    },
+    "2": {
+      "invocations": 143,
+      "good_jobs": 1716,
+      "jobs_per_second_while_invoking": 151.98552540588733,
+      "median_ms": 78.415641,
+      "p95_ms": 82.919757,
+      "p99_ms": 86.117148,
+      "max_ms": 86.322976,
+      "max_cgroup_bytes": 16637952
+    },
+    "4": {
+      "invocations": 184,
+      "good_jobs": 2208,
+      "jobs_per_second_while_invoking": 197.1155525029288,
+      "median_ms": 57.790662999999995,
+      "p95_ms": 74.574963,
+      "p99_ms": 80.329292,
+      "max_ms": 81.914734,
+      "max_cgroup_bytes": 23764992
+    },
+    "8": {
+      "invocations": 189,
+      "good_jobs": 2268,
+      "jobs_per_second_while_invoking": 202.80386851458806,
+      "median_ms": 53.011401,
+      "p95_ms": 88.592564,
+      "p99_ms": 91.641308,
+      "max_ms": 93.304938,
+      "max_cgroup_bytes": 26861568
+    },
+    "mixed": {
+      "invocations": 178,
+      "good_jobs": 1958,
+      "jobs_per_second_while_invoking": 175.66418247445782,
+      "median_ms": 58.3563665,
+      "p95_ms": 80.500175,
+      "p99_ms": 85.825167,
+      "max_ms": 85.929973,
+      "max_cgroup_bytes": 22216704
+    }
+  }
+}

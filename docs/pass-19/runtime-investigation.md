@@ -1,0 +1,12 @@
+# Runtime investigation
+
+The host ran Linux 7.0.0-38-generic, systemd 259, runc 1.4.0-0ubuntu1 with OCI spec 1.3.0 and libseccomp 2.6.0, Docker 29.1.3, and the containerd 2.2.2 client. Docker used systemd with cgroup v2. Available host controllers included memory, CPU, cpuset and PIDs. The caller was UID 1000. Noninteractive sudo required authentication. The system containerd socket was root:root mode 0660 and the version RPC was denied.
+
+| Path | Tested finding | Scope |
+| --- | --- | --- |
+| Direct runc | Generated and inspected normal and rootless specs without creating a container. The default emitted a read-only cgroup mount, no configured AppArmor or seccomp and no explicit placement. The rootless template also omitted network and cgroup namespaces. | A generated default bundle does not satisfy v1. A dedicated operator bundle can specify existing namespace handles and an exact cgroup path. The host-side composition remains untested. |
+| systemd | Verified independently controlled transient user scopes for protected workload experiments. PASS 18 established that the user manager can delegate memory, CPU and PIDs, with aggregate controls writable by that user. | The root-managed delegation candidate uses a finite system-manager unit as a boundary. A privileged operator must stage the mount and namespace and verify DAC. |
+| containerd | Installed client and OCI runtime components were present. The system containerd RPC was inaccessible to the caller. | A trusted operator could supply a custom OCI spec to the runtime shim. Its broader API and lifecycle offer no demonstrated benefit for the first qualification. |
+| Stock Docker | The retained production image rejected delegation before dispatch with runc, io.containerd.runc.v2 and nvidia. | This is the shipping negative control. Stock address-space workers supported the coexistence measurements. |
+
+The candidate uses installed runc directly, with the canonical production rootfs. A new runc cgroup namespace created after attachment to the supervisor child would expose the child as the namespace root. The candidate requires a namespace rooted at the finite parent and attached via a verified handle before ASL starts. Only a trusted external launcher may do this work. [OCI Linux configuration](https://github.com/opencontainers/runtime-spec/blob/v1.3.0/config-linux.md) · [systemd delegation and DelegateSubgroup](https://systemd.io/CGROUP_DELEGATION/) · [Kernel delegation](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html)

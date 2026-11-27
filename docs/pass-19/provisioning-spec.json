@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "status": "blocked-unresolved",
+  "runtime": {
+    "name": "runc",
+    "version": "1.4.0-0ubuntu1",
+    "oci_version": "1.3.0"
+  },
+  "bindings": {
+    "config": "sha256:93792f2c4453d9fa3e711945a7b0192c802aa1ab245bc3190046b89efcbdc5f7",
+    "oci_manifest": "sha256:157165012b194c49869fdc2576b80e939c9532c5e7fd7c13f3e2e38075ab5488",
+    "oci_index": "sha256:2917a94dcea2a9a1d7324f217b8fe955917f930834765752a8213444fc8c803d",
+    "oci_tar": "36b51556874dd1ebeae58c47c115ba1c4e97b3a9585457ceaae058547ee7ecbf"
+  },
+  "requirements_sha256": "0602848bb068fee976f5abad90fc50d0135eeb1702264a85df2e8b3f48871a2e",
+  "pass18_profile_sha256": "5a15b97171e4ef0f750f9f7b207d9bfda8069499167353125ddb0f62bd95ea17",
+  "operator_owned": {
+    "invocation_id": "fresh UUID",
+    "resources": [
+      "bundle",
+      "runtime state",
+      "aggregate cgroup",
+      "namespace handles"
+    ],
+    "protected_scope_relation": "disjoint",
+    "aggregate_path": "new unique cgroup under a system-manager-owned ASL boundary",
+    "aggregate_limits": {
+      "memory.max": 536870912,
+      "memory.swap.max": 0,
+      "cpu.max": "200000 100000",
+      "pids.max": 128
+    },
+    "enable_controllers": [
+      "memory",
+      "cpu",
+      "pids"
+    ],
+    "namespaced_root": "aggregate path",
+    "supervisor_path": "direct supervisor child",
+    "parent_writable_allowlist": [
+      "cgroup.procs",
+      "cgroup.threads",
+      "cgroup.subtree_control"
+    ],
+    "initial_supervisor_processes": 1,
+    "absence_of_alternate_writable_mounts": "required"
+  },
+  "oci_constraints": {
+    "process": {
+      "user": {
+        "uid": 10001,
+        "gid": 10001,
+        "additionalGids": []
+      },
+      "noNewPrivileges": true,
+      "apparmorProfile": "docker-default",
+      "capabilities": {
+        "bounding": [],
+        "effective": [],
+        "inheritable": [],
+        "permitted": [],
+        "ambient": []
+      },
+      "rlimits": [
+        {
+          "type": "RLIMIT_MEMLOCK",
+          "hard": 8388608,
+          "soft": 8388608
+        }
+      ],
+      "args": [
+        "/opt/asl/shell/asl.sh",
+        "batch-cgroup"
+      ],
+      "cwd": "/opt/asl"
+    },
+    "root": {
+      "readonly": true
+    },
+    "linux": {
+      "cgroupsPath": "operator-verified absolute supervisor path",
+      "seccomp": "verified Docker builtin policy",
+      "namespace_relationships": {
+        "cgroup": "join recorded aggregate-rooted handle",
+        "new": [
+          "pid",
+          "mount",
+          "net",
+          "ipc",
+          "uts"
+        ]
+      }
+    },
+    "cgroup_mount": {
+      "destination": "/sys/fs/cgroup",
+      "scope": "aggregate root only",
+      "options": [
+        "rw",
+        "nodev",
+        "nosuid",
+        "noexec",
+        "private"
+      ]
+    }
+  },
+  "ownership": {
+    "require_positive_acquisition": true,
+    "teardown_unresolved_status": 76,
+    "incompatible_deployment_status": 69
+  }
+}

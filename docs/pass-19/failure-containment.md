@@ -1,0 +1,9 @@
+# Failure containment and ownership
+
+The host Docker wrapper only releases a container with the immutable ID returned by a successful create for the planned identity. It also verifies the actual name and ownership label. A failed or interrupted acquisition leaves any matching object untouched and reports unresolved ownership when ownership is inconclusive. An ambiguous or interrupted create remains unresolved even if a lookup reports absence, since the daemon may complete the request late.
+
+The coexistence collision lane used an independently owned Docker fixture container at the exact planned name. It tested missing and matching worker labels. The ASL wrapper returned 76 with empty stdout and the independent container retained its ID, owner and running state. The fixture owner then verified and removed its own container. The production ownership and failure regressions cover stopping admission at 76, bounded capture, timeout, crashes, mixed failures and signals. The cgroup ownership regression covers acquisition barriers, staged failures and exact recovery.
+
+The host worker-local OOM control used a dedicated 128 MiB disposable user parent with separate 32 MiB leaves. The OOM worker returned 75, its sibling stayed populated and exited 0, and both leaves disappeared. Protected workload oracles ran throughout the control. Under stock shipping, supervisor SIGTERM suppressed results, returned 143 and restored the original container process count before exact container teardown. None of these results exercise an OCI-delegated worker.
+
+Recovery must use the recorded invocation, canonical scope and positive acquisition record. A name, label or PID by itself supplies insufficient proof. Inspect exact identities after quiescence and leave ambiguous resources unresolved. [Ownership states and deadlines](../pass-17/contract.md)

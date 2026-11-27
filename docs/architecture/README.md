@@ -43,4 +43,4 @@ Arrows show call or invocation direction. The qualification driver is an operato
 | Historical reports and fixtures | PASS 01–02 contracts and architecture, PASS 03 CLI inventory/build with Java fixture, PASS 04 native closure, PASS 05 artifacts with BPF fixtures, PASS 06 condition, PASS 07 selector, PASS 08 resource admission and PASS 09 runner evidence. PASS 03/05 fixture paths remain consumed by tests and qualification. |
 | Generated and external | Cargo `target/` is generated. `foreign-repos/shirudo` is an independent pinned checkout, neither bundled ASL code nor a Git submodule. Historical transcripts and measurement records are authored evidence data. |
 
-[Authority law](authority.md) · [Shell control](shell-control.md) · [Session binding](session.md) · [Path and validation map](migration.md) · [Container deployment](container.md)
+[Authority law](authority.md) · [Workload preservation](workload-preservation.md) · [Shell control](shell-control.md) · [Session binding](session.md) · [Path and validation map](migration.md) · [Container deployment](container.md)

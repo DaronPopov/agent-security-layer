@@ -1,0 +1,42 @@
+{
+  "core.log": {
+    "sha256": "3144117f2ee658e5731fb0957656e80e03260d2c61e2df1d80d27056922f9b91",
+    "result": "passed"
+  },
+  "batch.log": {
+    "sha256": "5554160c6a73fd6e2421c235c889d6fb743aac761142bb33ab98cb468ad3685e",
+    "result": "passed"
+  },
+  "native-extra/gates.log": {
+    "sha256": "cc88e21d03e2f589a2ad9fec9a441ef28e995382f8f54ed14935bb073dbccc9d",
+    "result": "passed"
+  },
+  "runtime-after-fix.log": {
+    "sha256": "b1c0e52f3e267888350f2a9606e53d5b4e84a7babbd72fc1237e4f0380ca8541",
+    "result": "passed"
+  },
+  "cgroup-after-fix.log": {
+    "sha256": "7fe94ab4570ff5ba739b528704a1ed5edc672dcffe7e18a1bd7946f1b57523bc",
+    "result": "passed"
+  },
+  "ownership-after-fix.log": {
+    "sha256": "b50a18b4238f8df00e9fb2275626238a5ad1d67ceb31ec96bf142e69361a45d5",
+    "result": "passed"
+  },
+  "sibling-after-fix.log": {
+    "sha256": "bb63a4944c453f18980e30fceaf5ddf0fe5907617c416ae02b0ef7e61223bc1e",
+    "result": "passed"
+  },
+  "loc.log": {
+    "sha256": "734c4005bf49a1b35651392fe067d1653a2dfd7bc584b8541c33e7e141c96845",
+    "result": "passed"
+  },
+  "coexistence-final.log": {
+    "sha256": "a79a49b03480d13bda51ca62cefcadb05c2f61af2bb5f152055f9bdc427607e9",
+    "result": "passed"
+  },
+  "asl-only.log": {
+    "sha256": "35c007ab08aea023ff9956ead124bb2c399e9f8d51c165d8b1de1a2e2b938873",
+    "result": "passed"
+  }
+}
