@@ -1,0 +1,30 @@
+parent_before
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+populated 1
+sibling_pids=180582
+oom_worker_exit=75
+populated 1
+sibling_local_events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+sibling_exit=0
+owned_leaves_remaining=0
+parent_after
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0

@@ -1,0 +1,5 @@
+shell/control/deployment.sh: line 77: /tmp/asl18/limit-fixture.8fEe2pYS/memory.max: No such file or directory
+deployment-v1	unavailable	memory.max
+deployment-v1	unsatisfied	memory.max
+deployment-v1	unsatisfied	memory.max
+deployment-v1	satisfied	memory.max

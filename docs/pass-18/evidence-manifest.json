@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "verdict": "partially-qualified",
+  "image_input_commit": "5451fd2ff358b294845c34a129ddd5c3f97c72c6",
+  "declared_runtime_profile": "runtime-profile.json",
+  "evidence": {
+    "evidence/address-space-bench.tsv": "aaf8c9cbb6848e3c294bf3d6b0f991e9ff1d0aa72e202f080944a7901f41c792",
+    "evidence/cgroup-sibling.txt": "29bff5216e07fbcbdbc309241d79042d37ca3178061a16acb853c943be64411e",
+    "evidence/delegation-rejections.tsv": "7997bbc6a3708b7598d7e70c6402a69795454c12ad4e02b010d9df2442f45337",
+    "evidence/final-baseline-brackets.tsv": "b6e2c385e8b7a117f36d6018a0d3472ed39cb90e9f7833afb126cc2d4207bd24",
+    "evidence/final-baseline-trials.tsv": "05a689633fc25f09e401a1ea7b212aa91bba4215682b3979095057216bbaf035",
+    "evidence/final-sweep-brackets.tsv": "74d6c1f820ebd46b648e7bd840cc5f98bfdddff034aedf169bda1882171ecdc4",
+    "evidence/final-sweep-trials.tsv": "349583ccfa98ba239ddacae65acd45804a54d70dd7345c8719cda8e8925a4b75",
+    "evidence/limit-fixture.tsv": "fab150abc73d286ebb086ca676bcf5f0506b17e7880c049c751949c5f5cfd6aa",
+    "evidence/memlock-archives.json": "aadc27e77d107922c6757976e70e28fd4b079f2dc86f36abb9b9e6191fde6f55",
+    "evidence/memlock-latencies.tsv": "0de046a5ff4d8385d6294c5f8f14b9d15bfd5b553e6a0bb1b47b83f1b422b987",
+    "evidence/memlock-syscalls.tsv": "f22f46ae32ee7a889f9299b01287272c3f2c9fe6f8b280f225d029ba86270cae",
+    "evidence/runtime-inventory.txt": "e97cec057f4e6f722f4b4e117e94469abe28187fb7dceb43132a1d21cc02ca9f",
+    "evidence/systemd-user.txt": "7334e7c7e8088303c26e4bd5b067ec6c877af11aef982fd1097d31b97b82a57d",
+    "production-identity.json": "39ba2bc20ef39357b7e110c3663a65268ecfc77159a76f85d83ea6cd5b2e24f1",
+    "qualification-identity.json": "3122e991fa235245c242d7f5ad411783ccb34abb1b8462322e1d8b7af88de341",
+    "runtime-profile.json": "5a15b97171e4ef0f750f9f7b207d9bfda8069499167353125ddb0f62bd95ea17",
+    "deployment-requirements.json": "0602848bb068fee976f5abad90fc50d0135eeb1702264a85df2e8b3f48871a2e"
+  },
+  "outcomes": {
+    "stock_oci_confinement": "satisfied",
+    "stock_delegated_admission": "unavailable",
+    "stock_delegated_rejection": "satisfied",
+    "dedicated_delegated_runtime": "unresolved",
+    "in_container_delegated_lifecycle": "unresolved",
+    "host_scope_worker_oom_and_sibling": "satisfied",
+    "shirudo_serial_cli_8mib": "unsatisfied",
+    "shirudo_serial_cli_32mib": "satisfied",
+    "shirudo_parallel_cli": "unresolved",
+    "live_kernel_enforcement": "unresolved",
+    "same_host_canonical_image_replay": "satisfied"
+  }
+}

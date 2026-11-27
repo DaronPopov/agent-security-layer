@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "status": "candidate-unresolved",
+  "requirements_sha256": "0602848bb068fee976f5abad90fc50d0135eeb1702264a85df2e8b3f48871a2e",
+  "image": {
+    "config": "sha256:93792f2c4453d9fa3e711945a7b0192c802aa1ab245bc3190046b89efcbdc5f7",
+    "oci_manifest": "sha256:157165012b194c49869fdc2576b80e939c9532c5e7fd7c13f3e2e38075ab5488",
+    "oci_index": "sha256:2917a94dcea2a9a1d7324f217b8fe955917f930834765752a8213444fc8c803d"
+  },
+  "runtime": {
+    "name": "runc",
+    "version": "1.4.0-0ubuntu1",
+    "oci_spec": "1.3.0"
+  },
+  "authority": {
+    "parent_owner": "external-operator",
+    "container_mount_scope": "one exclusive invocation parent",
+    "initial_process_location": "direct supervisor leaf",
+    "worker_layout": "siblings of supervisor",
+    "aggregate_controls": "operator-only",
+    "root_init_process": false,
+    "host_verification_required": true
+  },
+  "entrypoint": [
+    "/opt/asl/shell/asl.sh",
+    "batch-cgroup"
+  ],
+  "failure_status": 69
+}

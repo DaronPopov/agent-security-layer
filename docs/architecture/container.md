@@ -49,14 +49,14 @@ Tokio supplies async child I/O and signal handling for the short-lived superviso
 
 `batch-cgroup` is an in-image mode for per-worker accounting with cgroup v2. Bash creates one leaf per worker, sets and verifies `memory.max` and `memory.swap.max=0`, and moves the child into the leaf before executing native ASL code. Tokio owns the worker slot until the helper exits. The helper uses Landlock to deny worker filesystem writes, including changing the cap or moving out of its cgroup. It classifies a confirmed cgroup OOM separately in diagnostics and removes the leaf on completion. The coordinator validates each successful command record and bounds pipe draining after the wrapper exits.
 
-The host launcher `container/run.sh delegated-batch` omits the shared Docker memory and swap flags for this mode. The operator supplies an already configured Docker OCI runtime via `ASL_DELEGATED_RUNTIME`. That runtime must expose a writable, memory-enabled cgroup v2 parent with a finite `memory.max` inside the container. It must start the supervisor in that parent’s direct child named `supervisor`, with authority to move spawned children into sibling leaves. Set `ASL_BATCH_CGROUP_ROOT` if that parent is mounted at a path other than `/sys/fs/cgroup`. The parent cap covers the supervisor and all worker leaves. Any tighter ancestor budget still applies.
+A delegated OCI deployment relies on external provisioning for aggregate containment. The in-image entrypoint checks the [v1 deployment envelope](../pass-18/deployment-contract.md) before starting the coordinator. The delegated parent must be exposed at `/sys/fs/cgroup`, with the initial process alone in its direct `supervisor` child. The aggregate controls must read back as 512 MiB, zero swap, two CPUs and 128 PIDs, and be unwritable by ASL. The operator owns runtime and image provenance and verifies the enclosing hierarchy and exclusive scope. The installed stock runtimes were verified to fail closed before dispatch.
 
 ```bash
-ASL_DELEGATED_RUNTIME=operator-configured-runtime \
-ASL_PRODUCTION_IMAGE=asl:packaged-batch \
-  container/run.sh delegated-batch 2 128 '["authority","observe"]'
+ASL_DELEGATED_RUNTIME=runc \
+ASL_PRODUCTION_IMAGE=asl:pass18-final-production-release-1 \
+  container/run.sh delegated-batch 2 32 '["authority","observe"]'
 ```
 
-The stock Docker runtime exposes a read-only cgroup mount and is rejected before worker admission. The kernel enforcement path can be checked without changing the Docker daemon by running `bash tests/batch_cgroup.sh` in a user systemd session. That test provisions a disposable scope, verifies a 32 MiB cap and zero swap, checks that the protected worker cannot change its cap or migrate, triggers a real cgroup OOM, and verifies leaf cleanup. The standard production launch and the packaged address-space batch mode retain the shared 512 MiB container cap.
+This stock Docker control exits 69 before worker admission. The operator-side launcher preserves Docker’s existing init and mount configuration. The candidate profile requires separate provisioning of the private namespace and sole supervisor. The kernel enforcement path can be checked without changing the Docker daemon by running `bash tests/batch_cgroup.sh` in a user systemd session. That test provisions a disposable scope, verifies a 32 MiB cap and zero swap, checks that the protected worker cannot change its cap or migrate, triggers a real cgroup OOM, and verifies leaf cleanup. The standard production launch and the packaged address-space batch mode retain the shared 512 MiB container cap.
 
 PASS 17 also requires zero swap on the delegated parent and observed memory headroom for every configured slot. The finite coordinator stops admission on signal, invocation deadline or unresolved resource ownership. See the [current batch admission, deadlines and exact recovery contract](../pass-17/contract.md).

@@ -1,0 +1,7 @@
+# Cgroup qualification
+
+**Shipping delegated execution is blocked.** Stock Docker with each of the registered runtime names failed before dispatch, with status 69 and empty stdout. The intended parent and direct supervisor layout was never provisioned inside the shipping container. The shipping limits observed before and after the implementation remained 512 MiB, zero swap, two CPUs, and 128 PIDs.
+
+The production image exercised the ordinary address-space batch profile, including mixed results and the existing Docker-owned worker and fault-container tests. Those tests cover execution failures, timeout, malformed or oversized output, cancellation, signal cleanup and invocation ownership. The isolated host scope exercised a 128 MiB parent and 32 MiB worker leaf, worker-local OOM versus plain SIGKILL, a surviving sibling, Landlock-protected writes and migration, descriptor inspection, acquisition races and exact recovery. Direct host-scope evidence and trusted fault-container evidence have different authority than the proposed OCI profile.
+
+Open in the actual delegated shipping lane are worker creation, all concurrency points, worker-local and ancestor OOM attribution, runtime admission and CPU/PID enforcement during workload, worker limit and migration probes, cancellation, cleanup and isolation. The launcher must establish the operator-controlled scope in [authority and recovery](authority-analysis.md) before retrying.

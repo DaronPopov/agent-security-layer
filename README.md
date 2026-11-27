@@ -67,7 +67,8 @@ the request count and existing deadline. [Bounds, framing and responses](docs/ar
 ## Container deployment
 
 The pinned Linux amd64 image exposes the same read-only shell and stdio session.
-A separate operator-only image runs the memory-lock sweep.
+A separate operator-only image runs the memory-lock sweep. Delegated batch
+checks its runtime envelope before dispatch. Stock Docker rejects that mode.
 [Build, runtime and authority contract](docs/architecture/container.md)
 
 ## Operator qualification

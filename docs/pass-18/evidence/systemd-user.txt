@@ -1,0 +1,17 @@
+membership=0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-p78057-i90695.scope
+memory.max=536870912
+1000:1000 644
+memory.max=writable
+memory.swap.max=0
+1000:1000 644
+memory.swap.max=writable
+cpu.max=200000 100000
+1000:1000 644
+cpu.max=writable
+pids.max=128
+1000:1000 644
+pids.max=writable
+cgroup.controllers=cpu memory pids
+1000:1000 444
+cgroup.subtree_control=1000:1000 644
+cgroup.subtree_control=writable

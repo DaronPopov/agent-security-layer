@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "mode": "batch-cgroup",
+  "uid": 10001,
+  "gid": 10001,
+  "supplementaryGroups": [],
+  "capabilities": {
+    "inheritable": [],
+    "effective": [],
+    "permitted": [],
+    "ambient": [],
+    "bounding": []
+  },
+  "noNewPrivileges": true,
+  "rootReadOnly": true,
+  "privateNamespaces": ["mount", "pid", "network", "cgroup"],
+  "networkInterfaces": ["lo"],
+  "dockerSocket": false,
+  "seccomp": {"mode": 2, "policy": "Docker builtin"},
+  "appArmor": "docker-default (enforce)",
+  "aggregate": {
+    "memoryBytes": 536870912,
+    "swapBytes": 0,
+    "cpuQuotaMicroseconds": 200000,
+    "cpuPeriodMicroseconds": 100000,
+    "pids": 128
+  },
+  "memlockBytes": {"soft": 8388608, "hard": 8388608},
+  "delegation": {
+    "mount": "/sys/fs/cgroup",
+    "filesystem": "cgroup2",
+    "supervisorMembership": "/supervisor",
+    "initialSupervisorProcesses": 1,
+    "initialWorkerLeaves": 0,
+    "controllers": ["memory", "cpu", "pids"],
+    "allowedWritableParentFiles": ["cgroup.procs", "cgroup.threads", "cgroup.subtree_control"]
+  }
+}
