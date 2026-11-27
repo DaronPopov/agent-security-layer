@@ -1,6 +1,6 @@
 # Validation and reproduction
 
-Start with the pinned repository toolchain. Use [PASS 14 validation](../pass-14/validation.md) for the default/native Cargo, shell, runner, loader and six native harnesses. Add the seventh harness and the identity suite from [PASS 15 validation](../pass-15/validation.md), and use the separate batch gates in [PASS 17 validation](../pass-17/validation.md). The PASS 18 overlap suite was linked from the unchanged pinned source, with functions outside the reduced test closure discarded by the linker. The pinned libcurl development package was extracted to a temporary sysroot for headers.
+Start with the pinned repository toolchain. Use [PASS 14 validation](https://github.com/DaronPopov/agent-security-layer/blob/89bdb873a471b8fed2c6728e549dd1b5e74ec544/docs/pass-14/validation.md) for the default/native Cargo, shell, runner, loader and six native harnesses. Add the seventh harness and the identity suite from [PASS 15 validation](https://github.com/DaronPopov/agent-security-layer/blob/89bdb873a471b8fed2c6728e549dd1b5e74ec544/docs/pass-15/validation.md), and use the separate batch gates in [PASS 17 validation](https://github.com/DaronPopov/agent-security-layer/blob/89bdb873a471b8fed2c6728e549dd1b5e74ec544/docs/pass-17/validation.md). The PASS 18 overlap suite was linked from the unchanged pinned source, with functions outside the reduced test closure discarded by the linker. The pinned libcurl development package was extracted to a temporary sysroot for headers.
 
 ```bash
 u="$PWD/foreign-repos/shirudo"

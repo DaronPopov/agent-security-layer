@@ -6,4 +6,4 @@ The coexistence collision lane used an independently owned Docker fixture contai
 
 The host worker-local OOM control used a dedicated 128 MiB disposable user parent with separate 32 MiB leaves. The OOM worker returned 75, its sibling stayed populated and exited 0, and both leaves disappeared. Protected workload oracles ran throughout the control. Under stock shipping, supervisor SIGTERM suppressed results, returned 143 and restored the original container process count before exact container teardown. None of these results exercise an OCI-delegated worker.
 
-Recovery must use the recorded invocation, canonical scope and positive acquisition record. A name, label or PID by itself supplies insufficient proof. Inspect exact identities after quiescence and leave ambiguous resources unresolved. [Ownership states and deadlines](../pass-17/contract.md)
+Recovery must use the recorded invocation, canonical scope and positive acquisition record. A name, label or PID by itself supplies insufficient proof. Inspect exact identities after quiescence and leave ambiguous resources unresolved. [Ownership states and deadlines](../architecture/batch-ownership.md)

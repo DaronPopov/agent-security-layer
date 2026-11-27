@@ -1,9 +1,0 @@
-# Artifact model
-
-`ArtifactSnapshot::new(Vec<u8>)` transfers ownership of bytes without copying. `as_bytes` borrows them immutably. The snapshot has no mutable byte access, path, digest claim, native handle or reference count. The inspection borrows that snapshot synchronously. Observations own semantic values and remain readable after both native calls and snapshot destruction.
-
-`shirudo::inspect_artifact` is available under `native-shirudo`. The owned `ArtifactObservation` reports format version, `ArtifactBackend` (BPF or Java), `ArtifactDirective` (load or unload), declared `AttachmentCounts`, and an optional `AttachmentSummary`. That summary contains the declared aggregate XDP class mask. This entry point is scoped to one format, so a separate format enum is unnecessary. The raw `inspect_attachment_metadata` remains useful when a caller already owns a UPGM block and its enclosing counts.
-
-Keep filesystem location, caller-provided `ArtifactId` and independently verified identity as separate concepts. This pass adds no cryptographic dependency, hashing or verification stage. Snapshot ownership establishes immutability within this pipeline. Observation values describe declarations within the inspected bytes. They convey no signer trust, verified evidence, policy correctness or authority.
-
-Container errors distinguish unknown magic, unsupported container version, malformed input, resource limits, unsupported decoder alignment and missing section. Attachment-stage errors preserve the PASS 04 error vocabulary, including format/version or count disagreement, limit and allocation failure. Unknown ABI statuses or inconsistent output are separate. Upstream may collapse several structural faults into the same error and may clear all views after a malformed directory. Missing required section therefore includes both absent and unavailable sections.

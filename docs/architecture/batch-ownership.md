@@ -1,7 +1,5 @@
 # Invocation ownership and admission
 
-Baseline `b72b6557578d5d2dfc2d2411493818a80bdf0045`. Before changing behavior, this pass selected three compatibility changes. Delegated batches must fit observed budget and zero parent swap. Unresolved ownership is a distinct batch failure (76) and stops further admission. An invocation deadline stops admission and suppresses buffered stdout. Successful schema-1 records, one-shot workers, session ABI and existing partial-result ordering remain compatible.
-
 The operator provides an exclusive delegated parent and a direct `supervisor` leaf. Worker IDs derive from a kernel-generated invocation UUID and job index, rather than PID or the output of a resource-creating subprocess. The planned identity is available before acquisition. Invocation and worker identities do not grant authority.
 
 ## Ownership states
@@ -10,7 +8,7 @@ The operator provides an exclusive delegated parent and a direct `supervisor` le
 | --- | --- |
 | Planned | Rust reads one kernel UUID per invocation and appends the one-based job index. The name is passed as a literal argument. The operator owns the exclusive parent and runtime. |
 | Acquiring | Bash installs cleanup and signal traps before creating the exact leaf or Docker name. Cgroup workers reject a pre-existing leaf. A TERM between successful mkdir and assignment is handled using the precomputed path. Docker uses both the planned name and an identical `org.asl.worker` label. |
-| Owned | Bash applies and verifies cgroup controls. Docker retains the ID returned by create. The Docker remover verifies the label, name and immutable ID before removal. Neither mechanism treats a stale PID as resource identity. |
+| Owned | Bash applies and verifies cgroup controls. Docker retains the immutable ID returned by a successful create. A matching name and label alone leave ownership unresolved. The Docker remover verifies the label, name and immutable ID before removal. Neither mechanism treats a stale PID as resource identity. |
 | Executing | Bash launches the existing one-shot adapter. Cgroup workers migrate before native exec and apply Landlock plus no-new-privileges. The existing 5 s native deadline and 1 s kill grace apply. Docker attach retains its 8 s + 1 s allowance to include start/attach overhead. |
 | Cleaning | Bash ignores repeat TERM/INT while releasing already-owned resources. Cgroup cleanup first tries rmdir and uses `cgroup.kill` followed by at most 20 removal attempts if populated. Docker checks the exact label before remove and confirms name absence on the same daemon. Rust owns the direct wrapper and both pipe readers and waits for wrapper completion. |
 | Released or unresolved | Success requires wrapper completion and successful cleanup. If identity, creation outcome, removal or direct reap cannot be confirmed, the supervisor reports 76 with the planned identity when available, stops admission and drains existing slots. Both wrappers retain primary status in cleanup-failure diagnostics. |

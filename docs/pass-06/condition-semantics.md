@@ -1,7 +1,0 @@
-# Kernel-release prefix semantics
-
-The native predicate takes two C strings. Nonempty prefix matching is case-sensitive and byte-exact. The release must begin with those bytes and then end or contain a period or hyphen at the immediate boundary. A plus sign, underscore or additional digit at that position fails. An empty prefix matches any present release, including empty. Native null release or prefix returns false. ASL maps explicitly absent release to a separate result before calling upstream.
-
-There is no numeric, semantic version, locale or UTF-8 interpretation. A long digit sequence remains bytes. The operation accepts raw non-UTF-8 C strings, and a malformed NUL representation is excluded by the Rust input type or rejected at the ABI. It has no operator grammar, nesting, membership evaluator, negation or boolean composition. Upstream's surrounding tree owns selector evaluation order and short-circuit behavior. The leaf qualifies no tree parser or document serialization contract.
-
-For identical present operands the result is deterministic, including after earlier failures and under independent concurrent calls. Upstream uses native `strlen` and `strncmp` and a byte comparison. The adapter uses `memchr` to establish the terminator boundary and returns explicit statuses. It has no mutable shared state, randomness, time, host discovery, filesystem or network dependency. ([ABI safety](abi-safety.md))
