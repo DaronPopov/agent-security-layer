@@ -97,10 +97,10 @@ dispatch_request() {
                 local batch=$asl_root/target/release/asl-batch
                 asl_is_executable "$batch" || asl_fail "$asl_unavailable" 'Use the ASL image for the packaged batch runner.'
                 if [[ $first == batch-cgroup ]]; then
-                    # shellcheck source=shell/control/batch-cgroup.sh
-                    source "$asl_root/shell/control/batch-cgroup.sh"
-                    batch_cgroup_available "${ASL_BATCH_CGROUP_ROOT-/sys/fs/cgroup}" ||
-                        asl_fail "$asl_unavailable" 'Batch requires a writable delegated cgroup v2 parent with a finite memory cap and supervisor leaf.'
+                    # shellcheck source=shell/control/deployment.sh
+                    source "$asl_root/shell/control/deployment.sh"
+                    deployment_delegated_v1 "${ASL_BATCH_CGROUP_ROOT-/sys/fs/cgroup}" ||
+                        asl_fail "$asl_unavailable" 'Delegated batch requires a compatible v1 OCI envelope.'
                     exec /usr/bin/env ASL_BATCH_CGROUP_MODE=1 "$batch" inside "$@"
                 fi
                 exec /usr/bin/env -u ASL_BATCH_CGROUP_MODE "$batch" inside "$@"
