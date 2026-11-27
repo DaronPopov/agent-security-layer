@@ -23,12 +23,12 @@ cleanup() {
     trap '' TERM INT
     if [[ $phase == planned ]]; then exit "$original"; fi
     if owned=$(lookup) && [[ $owned == *" $name" && ${owned%% *} =~ ^[a-f0-9]{64}$ ]]; then
-        if [[ -z $id || ${owned%% *} == "$id" ]]; then
+        # A matching label cannot prove acquisition after a failed or interrupted create.
+        if [[ $phase == owned && ${owned%% *} == "$id" ]]; then
             if timeout -k 1 8 docker rm -f "${owned%% *}" >/dev/null; then
                 if ! verification=$(lookup) &&
                     [[ ${verification#$'\n'} == "Error: No such container: $name" ||
-                       ${verification#$'\n'} == "Error response from daemon: No such container: $name" ]] &&
-                    [[ $phase != ambiguous ]]; then
+                       ${verification#$'\n'} == "Error response from daemon: No such container: $name" ]]; then
                     exit "$original"
                 fi
             fi
